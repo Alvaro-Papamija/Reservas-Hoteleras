@@ -53,11 +53,11 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onSearch }) => {
       <div className="absolute inset-0 z-0">
         <picture>
           <source
-            srcSet="/src/assets/images/hero_resort_solarium_1794431399560.webp"
+            srcSet="/images/hero_resort_solarium_1794431399560.webp"
             type="image/webp"
           />
           <img
-            src="/src/assets/images/hero_resort_solarium_1794431399560.jpg"
+            src="/images/hero_resort_solarium_1794431399560.jpg"
             alt="Alborada Hotel Boutique Solárium y Piscina"
             referrerPolicy="no-referrer"
             fetchPriority="high"

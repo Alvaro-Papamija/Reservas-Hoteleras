@@ -221,11 +221,11 @@ const MainApp: React.FC = () => {
                   <div className="relative aspect-[4/3] rounded-3xl overflow-hidden shadow-2xl border border-stone-800">
                     <picture>
                       <source
-                        srcSet="/src/assets/images/suite_presidencial_lujo_1794431399634.webp"
+                        srcSet="/images/suite_presidencial_lujo_1794431399634.webp"
                         type="image/webp"
                       />
                       <img
-                        src="/src/assets/images/suite_presidencial_lujo_1794431399634.jpg"
+                        src="/images/suite_presidencial_lujo_1794431399634.jpg"
                         alt="Suite Presidencial con terraza"
                         referrerPolicy="no-referrer"
                         loading="lazy"
