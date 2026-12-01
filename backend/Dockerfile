@@ -25,4 +25,5 @@ COPY --from=build /app/target/*.jar app.jar
 
 EXPOSE 8080
 
-ENTRYPOINT ["java", "-XX:+UseContainerSupport", "-XX:MaxRAMPercentage=75.0", "-jar", "app.jar"]
+# Convierte automáticamente postgresql:// (Render) a jdbc:postgresql:// si es necesario
+ENTRYPOINT ["sh", "-c", "case \"$DB_URL\" in postgres://*|postgresql://*) export DB_URL=\"jdbc:postgresql://${DB_URL#*@}\" ;; esac; exec java -XX:+UseContainerSupport -XX:MaxRAMPercentage=75.0 -jar app.jar"]

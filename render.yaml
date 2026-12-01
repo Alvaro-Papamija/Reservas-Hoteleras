@@ -1,4 +1,4 @@
-# Blueprint de Despliegue Automático en Render (Backend + PostgreSQL)
+# Blueprint de Despliegue Automático en Render (Frontend + Backend + PostgreSQL 16)
 services:
   - type: web
     name: alborada-hotel-backend
@@ -29,7 +29,17 @@ services:
       - key: JWT_SECRET
         generateValue: true
       - key: CORS_ALLOWED_ORIGINS
-        value: https://reservas-alborada.vercel.app,http://localhost:3000,http://localhost:5173
+        value: https://alborada-hotel-frontend.onrender.com,http://localhost:3000,http://localhost:5173
+
+  - type: web
+    name: alborada-hotel-frontend
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    plan: free
+    region: oregon
+    envVars:
+      - key: BACKEND_URL
+        value: https://alborada-hotel-backend.onrender.com
 
 databases:
   - name: alborada-hotel-db
