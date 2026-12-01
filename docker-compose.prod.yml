@@ -37,7 +37,7 @@ services:
       DB_PASSWORD: ${DB_PASSWORD:-alborada_prod_2026}
       JPA_DDL_AUTO: update
       JWT_SECRET: ${JWT_SECRET:-HotelAlboradaSuperSecureSecretKey2026WithSufficientEntropyAndLengthForHMACSHA256}
-      CORS_ALLOWED_ORIGINS: http://localhost,http://localhost:80,http://127.0.0.1
+      CORS_ALLOWED_ORIGINS: http://localhost:3000,http://localhost,http://127.0.0.1:3000,http://127.0.0.1
     ports:
       - "8080:8080"
 
@@ -50,7 +50,7 @@ services:
     depends_on:
       - backend
     ports:
-      - "80:80"
+      - "${FRONTEND_PORT:-3000}:80"
 
 volumes:
   postgres_prod_data:
