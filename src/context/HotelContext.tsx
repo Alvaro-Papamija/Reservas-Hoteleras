@@ -121,10 +121,34 @@ interface HotelContextType {
 const HotelContext = createContext<HotelContextType | undefined>(undefined);
 
 export const HotelProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  // Load from localStorage or defaults
+  // Load from localStorage or defaults (con migración automática de rutas de imágenes antiguas)
   const [habitaciones, setHabitaciones] = useState<Habitacion[]>(() => {
     const saved = localStorage.getItem('alborada_habitaciones');
-    return saved ? JSON.parse(saved) : INITIAL_HABITACIONES;
+    if (!saved) return INITIAL_HABITACIONES;
+    try {
+      const parsed: Habitacion[] = JSON.parse(saved);
+      const defaultByTipo: Record<number, string> = {
+        1: '/images/habitacion_individual.jpg',
+        2: '/images/habitacion_doble_deluxe_1794431402242.jpg',
+        3: '/images/habitacion_triple.jpg',
+        4: '/images/suite_familiar_terraza_1794431400995.jpg',
+        5: '/images/suite_presidencial_lujo_1794431399634.jpg',
+      };
+      return parsed.map((h) => {
+        const img = h.imagen || '';
+        const isStalePath =
+          !img ||
+          img.startsWith('/src/assets/images/') ||
+          img.includes('unsplash.com') ||
+          ((h.id_tipo === 1 || h.id_tipo === 3) && img.includes('habitacion_doble_deluxe'));
+        if (isStalePath) {
+          return { ...h, imagen: defaultByTipo[h.id_tipo] || '/images/habitacion_doble_deluxe_1794431402242.jpg' };
+        }
+        return h;
+      });
+    } catch {
+      return INITIAL_HABITACIONES;
+    }
   });
 
   const [tipos, setTipos] = useState<TipoHabitacion[]>(() => {
