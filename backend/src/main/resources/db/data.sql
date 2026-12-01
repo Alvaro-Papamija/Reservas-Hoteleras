@@ -19,16 +19,16 @@ ON CONFLICT (id_tipo) DO UPDATE SET
 
 -- 2. HABITACIONES FÍSICAS (Pisos 1, 2 y 3)
 INSERT INTO habitaciones (numero, piso, id_tipo, tipo, precio_base, estado, descripcion, imagen, activa) VALUES
-('101', 1, 1, 'Individual', 120000.00, 'DISPONIBLE', 'Habitación individual tranquila en planta baja con jardín privado y escritorio de trabajo.', 'https://images.unsplash.com/photo-1631049307264-da0ec9d70304?auto=format&fit=crop&w=1200&q=80', true),
-('102', 1, 2, 'Doble', 180000.00, 'DISPONIBLE', 'Habitación doble clásica en piso 1 con cama Queen y baño privado en mármol colonial.', 'https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=1200&q=80', true),
-('103', 1, 2, 'Doble', 180000.00, 'RESERVADA', 'Habitación doble con salida directa al solárium de la piscina y terraza de piedra natural.', 'https://images.unsplash.com/photo-1591088398332-8a7791972843?auto=format&fit=crop&w=1200&q=80', true),
-('104', 1, 2, 'Doble', 180000.00, 'DISPONIBLE', 'Doble deluxe con dos camas individuales queen, detalles de terracota y lencería blanca.', 'https://images.unsplash.com/photo-1566665797739-1674de7a421a?auto=format&fit=crop&w=1200&q=80', true),
-('105', 1, 5, 'Suite', 420000.00, 'DISPONIBLE', 'Suite presidencial en planta baja con jacuzzi hidromasaje, cama King y jardín zen privado.', 'https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=1200&q=80', true),
-('201', 2, 2, 'Doble', 180000.00, 'DISPONIBLE', 'Habitación doble en segundo piso con balcón hacia la plaza central y ventanales coloniales.', 'https://images.unsplash.com/photo-1595526114035-0d45ed16cfbf?auto=format&fit=crop&w=1200&q=80', true),
-('202', 2, 3, 'Triple', 240000.00, 'DISPONIBLE', 'Suite triple con tres camas individuales, balcón y excelente iluminación natural.', 'https://images.unsplash.com/photo-1578683010236-d716f9a3f461?auto=format&fit=crop&w=1200&q=80', true),
-('203', 2, 4, 'Familiar', 320000.00, 'DISPONIBLE', 'Suite familiar espaciosa de dos estancias, smart TV 65 pulgadas y vista panorámica.', 'https://images.unsplash.com/photo-1596394516093-501ba68a0ba6?auto=format&fit=crop&w=1200&q=80', true),
-('204', 2, 5, 'Suite', 420000.00, 'OCUPADA', 'Suite nupcial con jacuzzi privado, cama King y cava de vinos refrigerada.', 'https://images.unsplash.com/photo-1618773928121-c32242e63f39?auto=format&fit=crop&w=1200&q=80', true),
-('301', 3, 5, 'Suite', 420000.00, 'DISPONIBLE', 'Suite Mirador en el último piso con terraza privada de 360 grados y solárium exclusivo.', 'https://images.unsplash.com/photo-1578683010236-d716f9a3f461?auto=format&fit=crop&w=1200&q=80', true)
+('101', 1, 1, 'Individual', 120000.00, 'DISPONIBLE', 'Habitación individual tranquila en planta baja con jardín privado y escritorio de trabajo.', '/images/habitacion_individual.jpg', true),
+('102', 1, 2, 'Doble', 180000.00, 'DISPONIBLE', 'Habitación doble clásica en piso 1 con cama Queen y baño privado en mármol colonial.', '/images/habitacion_doble_deluxe_1794431402242.jpg', true),
+('103', 1, 2, 'Doble', 180000.00, 'RESERVADA', 'Habitación doble con salida directa al solárium de la piscina y terraza de piedra natural.', '/images/habitacion_doble_deluxe_1794431402242.jpg', true),
+('104', 1, 2, 'Doble', 180000.00, 'DISPONIBLE', 'Doble deluxe con dos camas individuales queen, detalles de terracota y lencería blanca.', '/images/habitacion_doble_deluxe_1794431402242.jpg', true),
+('105', 1, 5, 'Suite', 420000.00, 'DISPONIBLE', 'Suite presidencial en planta baja con jacuzzi hidromasaje, cama King y jardín zen privado.', '/images/suite_presidencial_lujo_1794431399634.jpg', true),
+('201', 2, 2, 'Doble', 180000.00, 'DISPONIBLE', 'Habitación doble en segundo piso con balcón hacia la plaza central y ventanales coloniales.', '/images/habitacion_doble_deluxe_1794431402242.jpg', true),
+('202', 2, 3, 'Triple', 240000.00, 'DISPONIBLE', 'Suite triple con tres camas individuales, balcón y excelente iluminación natural.', '/images/habitacion_triple.jpg', true),
+('203', 2, 4, 'Familiar', 320000.00, 'DISPONIBLE', 'Suite familiar espaciosa de dos estancias, smart TV 65 pulgadas y vista panorámica.', '/images/suite_familiar_terraza_1794431400995.jpg', true),
+('204', 2, 5, 'Suite', 420000.00, 'OCUPADA', 'Suite nupcial con jacuzzi privado, cama King y cava de vinos refrigerada.', '/images/suite_presidencial_lujo_1794431399634.jpg', true),
+('301', 3, 5, 'Suite', 420000.00, 'DISPONIBLE', 'Suite Mirador en el último piso con terraza privada de 360 grados y solárium exclusivo.', '/images/suite_balcon_atardecer.jpg', true)
 ON CONFLICT (numero) DO UPDATE SET
     tipo = EXCLUDED.tipo,
     precio_base = EXCLUDED.precio_base,

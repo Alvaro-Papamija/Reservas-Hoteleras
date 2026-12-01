@@ -38,32 +38,32 @@ const getRoomGallery = (hab: Habitacion): string[] => {
   const galleryMap: Record<number, string[]> = {
     1: [
       hab.imagen,
-      'https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=1200&q=80',
-      'https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=1200&q=80',
+      '/images/bano_marmol_jacuzzi.jpg',
       '/images/hero_resort_solarium_1794431399560.jpg',
+      '/images/suite_balcon_atardecer.jpg',
     ],
     2: [
       hab.imagen,
-      'https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=1200&q=80',
-      'https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=1200&q=80',
+      '/images/bano_marmol_jacuzzi.jpg',
+      '/images/suite_balcon_atardecer.jpg',
       '/images/hero_resort_solarium_1794431399560.jpg',
     ],
     3: [
       hab.imagen,
-      'https://images.unsplash.com/photo-1591088398332-8a7791972843?auto=format&fit=crop&w=1200&q=80',
-      'https://images.unsplash.com/photo-1618773928121-c32242e63f39?auto=format&fit=crop&w=1200&q=80',
+      '/images/bano_marmol_jacuzzi.jpg',
+      '/images/suite_familiar_terraza_1794431400995.jpg',
       '/images/hero_resort_solarium_1794431399560.jpg',
     ],
     4: [
       hab.imagen,
-      'https://images.unsplash.com/photo-1566665797739-1674de7a421a?auto=format&fit=crop&w=1200&q=80',
-      'https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=1200&q=80',
+      '/images/bano_marmol_jacuzzi.jpg',
+      '/images/suite_balcon_atardecer.jpg',
       '/images/hero_resort_solarium_1794431399560.jpg',
     ],
     5: [
       hab.imagen,
-      'https://images.unsplash.com/photo-1578683010236-d716f9a3f461?auto=format&fit=crop&w=1200&q=80',
-      'https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=1200&q=80',
+      '/images/suite_balcon_atardecer.jpg',
+      '/images/bano_marmol_jacuzzi.jpg',
       '/images/hero_resort_solarium_1794431399560.jpg',
     ],
   };
