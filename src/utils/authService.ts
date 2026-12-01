@@ -26,6 +26,7 @@ export interface AuthSessionResponse {
 const TOKEN_KEY = 'alborada_auth_token';
 const FAILED_ATTEMPTS_KEY = 'alborada_failed_login_attempts';
 const LOCKOUT_EXP_KEY = 'alborada_login_lockout_exp';
+const LOCAL_USERS_KEY = 'alborada_registered_users';
 
 const MAX_LOCAL_ATTEMPTS = 5;
 const LOCKOUT_DURATION_SECONDS = 15 * 60; // 15 minutos
@@ -207,6 +208,22 @@ export class AuthService {
     removeItem(TOKEN_KEY, 'local');
     removeItem(FAILED_ATTEMPTS_KEY, 'local');
     removeItem(LOCKOUT_EXP_KEY, 'local');
+    removeItem(LOCAL_USERS_KEY, 'local');
+  }
+
+  private static getLocalRegisteredUsers(): Record<string, { pass: string; user: AuthUser }> {
+    try {
+      const raw = getItem(LOCAL_USERS_KEY, 'local');
+      return raw ? JSON.parse(raw) : {};
+    } catch {
+      return {};
+    }
+  }
+
+  private static saveLocalRegisteredUser(email: string, pass: string, user: AuthUser): void {
+    const users = this.getLocalRegisteredUsers();
+    users[email.toLowerCase().trim()] = { pass, user };
+    setItem(LOCAL_USERS_KEY, JSON.stringify(users), 'local');
   }
 
   /**
@@ -282,6 +299,18 @@ export class AuthService {
 
       // Si el servidor responde 401 o similar
       if (response.status === 401) {
+        const localUsers = this.getLocalRegisteredUsers();
+        const localMatch = localUsers[normalizedEmail];
+        if (localMatch && localMatch.pass === password) {
+          this.clearFailedAttempts();
+          const mockToken = `jwt_mock_${btoa(normalizedEmail)}_${Date.now()}`;
+          this.setToken(mockToken, persistSession);
+          return {
+            success: true,
+            token: mockToken,
+            user: localMatch.user,
+          };
+        }
         this.registerFailedAttempt();
         return {
           success: false,
@@ -330,7 +359,8 @@ export class AuthService {
       },
     };
 
-    const targetUser = validUsers[normalizedEmail];
+    const localUsers = this.getLocalRegisteredUsers();
+    const targetUser = validUsers[normalizedEmail] || localUsers[normalizedEmail];
     if (targetUser && targetUser.pass === password) {
       this.clearFailedAttempts();
       const mockToken = `jwt_mock_${btoa(normalizedEmail)}_${Date.now()}`;
@@ -433,6 +463,8 @@ export class AuthService {
       rol: 'CLIENTE',
       estado: true,
     };
+
+    this.saveLocalRegisteredUser(normalizedEmail, password, newUser);
 
     return {
       success: true,

@@ -112,5 +112,15 @@ describe('Módulo de Autenticación & Seguridad OWASP', () => {
       expect(res.user?.correo).toBe('nuevo.huesped@ejemplo.com');
       expect(res.token).toBeDefined();
     });
+
+    it('debe permitir iniciar sesión nuevamente con un usuario recién registrado en modo contingencia', async () => {
+      const reg = await AuthService.register('William Test', 'william123@gmail.com', '676767');
+      expect(reg.success).toBe(true);
+
+      await AuthService.logout();
+      const loginRes = await AuthService.login('william123@gmail.com', '676767');
+      expect(loginRes.success).toBe(true);
+      expect(loginRes.user?.correo).toBe('william123@gmail.com');
+    });
   });
 });
