@@ -88,10 +88,3 @@ Mediante [docker-compose.prod.yml](file:///c:/Users/SENA/.gemini/antigravity/scr
 ```bash
 docker compose -f docker-compose.prod.yml up -d --build
 ```
-
----
-
-### 5. Entregable 5: Documentación y Sustentación (30 Minutos)
-
-* **Guía Completa en Word (.docx) para la Sustentación:** [GUIA_SUSTENTACION_SPRINT_4_MVP.docx](file:///c:/Users/SENA/.gemini/antigravity/scratch/Reservas-Hoteleras/docs/GUIA_SUSTENTACION_SPRINT_4_MVP.docx)
-* Incluye guion cronometrado minuto a minuto (0:00 a 30:00), pitch comercial, pasos de demo en vivo, credenciales de prueba, arquitectura de despliegue y respuestas a preguntas frecuentes del jurado.
