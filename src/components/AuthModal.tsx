@@ -158,6 +158,9 @@ export const AuthModal: React.FC<AuthModalProps> = ({
         const result = await login(correo, contrasena, persistSession);
 
         if (result.success) {
+          setNombre('');
+          setCorreo('');
+          setContrasena('');
           setSuccessMessage('¡Inicio de sesión exitoso!');
           setTimeout(() => {
             onClose();
@@ -181,6 +184,9 @@ export const AuthModal: React.FC<AuthModalProps> = ({
         const result = await register(nombre, correo, contrasena);
 
         if (result.success) {
+          setNombre('');
+          setCorreo('');
+          setContrasena('');
           setSuccessMessage('¡Cuenta creada y sesión iniciada con éxito!');
           setTimeout(() => {
             onClose();
@@ -253,32 +259,50 @@ export const AuthModal: React.FC<AuthModalProps> = ({
             </p>
           </div>
 
-          {/* Estado de sesión activa si el usuario ya está logueado */}
-          {isAuthenticated && (
-            <div className="mb-5 p-3.5 bg-amber-50/70 border border-amber-200 rounded-2xl flex items-center justify-between">
-              <div className="flex items-center gap-3">
-                <div className="w-9 h-9 rounded-xl bg-amber-800 text-white flex items-center justify-center font-bold text-xs shadow-xs">
-                  {currentUser.nombre.substring(0, 2).toUpperCase()}
+          {/* Estado de sesión activa: solo mostrar perfil y botón de Cerrar Sesión para evitar filtración de datos */}
+          {isAuthenticated ? (
+            <div className="space-y-4">
+              <div className="p-4 bg-amber-50/70 border border-amber-200 rounded-2xl flex items-center gap-3.5">
+                <div className="w-11 h-11 rounded-xl bg-amber-800 text-white flex items-center justify-center font-bold text-sm shadow-xs shrink-0">
+                  {(currentUser.nombre || 'US').substring(0, 2).toUpperCase()}
                 </div>
-                <div>
-                  <div className="text-xs font-bold text-stone-900">{currentUser.nombre}</div>
-                  <div className="text-[11px] text-stone-500">{currentUser.correo} · {currentRole}</div>
+                <div className="min-w-0">
+                  <div className="text-sm font-bold text-stone-900 truncate">{currentUser.nombre}</div>
+                  <div className="text-xs text-stone-600 truncate">{currentUser.correo}</div>
+                  <span className="inline-block mt-1 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider rounded-full bg-stone-900 text-amber-300">
+                    {currentRole}
+                  </span>
                 </div>
               </div>
+
+              {successMessage && (
+                <div className="p-3 bg-emerald-50 border border-emerald-200 rounded-xl flex items-center gap-2 text-emerald-800 text-xs font-medium">
+                  <CheckCircle2 className="w-4 h-4 shrink-0 text-emerald-600" />
+                  <span>{successMessage}</span>
+                </div>
+              )}
+
               <button
+                type="button"
                 onClick={() => {
                   logout();
-                  setSuccessMessage('Sesión finalizada');
-                  setTimeout(() => setSuccessMessage(null), 1500);
+                  setNombre('');
+                  setCorreo('');
+                  setContrasena('');
+                  setGlobalError(null);
+                  setFieldErrors({});
+                  setActiveTab('login');
+                  setSuccessMessage('Sesión finalizada con éxito.');
+                  setTimeout(() => setSuccessMessage(null), 2000);
                 }}
-                className="px-3 py-1.5 bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition-colors"
+                className="w-full py-2.5 px-4 bg-rose-600 hover:bg-rose-700 text-white rounded-xl text-xs font-bold flex items-center justify-center gap-2 transition-colors shadow-sm cursor-pointer"
               >
-                <LogOut className="w-3.5 h-3.5" />
-                Cerrar sesión
+                <LogOut className="w-4 h-4" />
+                <span>Cerrar Sesión</span>
               </button>
             </div>
-          )}
-
+          ) : (
+            <>
           {/* Selector de Pestañas: Login vs Registro */}
           <div className="grid grid-cols-2 p-1 bg-stone-100 rounded-2xl mb-5">
             <button
@@ -629,6 +653,8 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                   Datos restablecidos con éxito.
                 </div>
               )}
+            </>
+          )}
             </>
           )}
         </motion.div>

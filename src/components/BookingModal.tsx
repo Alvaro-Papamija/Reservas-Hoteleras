@@ -58,6 +58,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
     tipos,
     currentCliente,
     currentUser,
+    isAuthenticated,
     createReserva,
     registrarPago,
     calculateTotal,
@@ -101,22 +102,73 @@ export const BookingModal: React.FC<BookingModalProps> = ({
   const [cuponAplicado, setCuponAplicado] = useState<{ cupon: Cupon; descuento: number } | null>(null);
   const [mensajeCupon, setMensajeCupon] = useState<{ exito: boolean; texto: string } | null>(null);
 
-  // Guest details
-  const [nombre, setNombre] = useState(currentCliente?.nombre || 'Laura');
-  const [apellido, setApellido] = useState(currentCliente?.apellido || 'Gómez');
-  const [tipoDocumento, setTipoDocumento] = useState<string>(currentCliente?.tipo_documento || 'CC');
-  const [documento, setDocumento] = useState(currentCliente?.documento || '1085294821');
-  const [telefono, setTelefono] = useState(currentCliente?.telefono || '+57 312 458 9012');
-  const [correo, setCorreo] = useState(currentCliente?.correo || currentUser?.correo || 'laura.gomez@ejemplo.com');
+  // Guest details (estrictamente vinculados al usuario autenticado actual; nunca precargar datos de otro usuario)
+  const getInitialGuestInfo = () => {
+    if (isAuthenticated && currentCliente) {
+      const cleanDoc = (currentCliente.documento || '').replace(/^(CC|CE|PAS|NIT|TI)\s*/i, '').trim();
+      return {
+        nombre: currentCliente.nombre || '',
+        apellido: currentCliente.apellido || '',
+        tipoDocumento: currentCliente.tipo_documento || 'CC',
+        documento: cleanDoc,
+        telefono: currentCliente.telefono || '',
+        correo: currentCliente.correo || currentUser?.correo || '',
+        titular: `${currentCliente.nombre || ''} ${currentCliente.apellido || ''}`.trim().toUpperCase(),
+      };
+    }
+    if (isAuthenticated && currentUser?.correo) {
+      const parts = (currentUser.nombre || '').trim().split(/\s+/);
+      const primerNombre = parts[0] || '';
+      const apellidos = parts.slice(1).join(' ');
+      return {
+        nombre: primerNombre,
+        apellido: apellidos,
+        tipoDocumento: 'CC',
+        documento: '',
+        telefono: '',
+        correo: currentUser.correo,
+        titular: (currentUser.nombre || '').trim().toUpperCase(),
+      };
+    }
+    return {
+      nombre: '',
+      apellido: '',
+      tipoDocumento: 'CC',
+      documento: '',
+      telefono: '',
+      correo: '',
+      titular: '',
+    };
+  };
+
+  const initialGuest = getInitialGuestInfo();
+  const [nombre, setNombre] = useState(initialGuest.nombre);
+  const [apellido, setApellido] = useState(initialGuest.apellido);
+  const [tipoDocumento, setTipoDocumento] = useState<string>(initialGuest.tipoDocumento);
+  const [documento, setDocumento] = useState(initialGuest.documento);
+  const [telefono, setTelefono] = useState(initialGuest.telefono);
+  const [correo, setCorreo] = useState(initialGuest.correo);
 
   // Integrated Payment Selection
   const [metodoPago, setMetodoPago] = useState<MetodoPago>('TARJETA');
   const [numeroTarjeta, setNumeroTarjeta] = useState('');
-  const [nombreTarjeta, setNombreTarjeta] = useState(currentCliente ? `${currentCliente.nombre} ${currentCliente.apellido}` : 'LAURA GOMEZ');
+  const [nombreTarjeta, setNombreTarjeta] = useState(initialGuest.titular);
   const [expiracionTarjeta, setExpiracionTarjeta] = useState('');
   const [cvvTarjeta, setCvvTarjeta] = useState('');
   const [cardBrand, setCardBrand] = useState<string>('');
   const [bancoPSE, setBancoPSE] = useState('Bancolombia');
+
+  // Sincronizar datos del huésped cada vez que cambie la cuenta activa o se abra el modal
+  useEffect(() => {
+    const info = getInitialGuestInfo();
+    setNombre(info.nombre);
+    setApellido(info.apellido);
+    setTipoDocumento(info.tipoDocumento);
+    setDocumento(info.documento);
+    setTelefono(info.telefono);
+    setCorreo(info.correo);
+    setNombreTarjeta(info.titular);
+  }, [habitacion, isAuthenticated, currentUser?.correo, currentUser?.nombre, currentCliente]);
 
   // Form errors & submission
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
