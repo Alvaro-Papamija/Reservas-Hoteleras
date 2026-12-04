@@ -43,8 +43,8 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenAuth, onOpenSearch }) => {
 
   return (
     <header className="sticky top-0 z-40 bg-[#FAF8F5]/95 backdrop-blur-md border-b border-stone-200/80 transition-colors w-full max-w-full overflow-x-clip">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-20 gap-2 xl:gap-4">
+      <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+        <div className="flex items-center justify-between h-16 sm:h-20 gap-2 xl:gap-4">
           {/* Zone 1: Brand Wordmark (1 element, single line) */}
           <button
             onClick={() => setActiveView(currentRole === 'ADMINISTRADOR' ? 'admin-dashboard' : currentRole === 'RECEPCIONISTA' ? 'admin-reservas' : 'inicio')}
@@ -224,18 +224,18 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenAuth, onOpenSearch }) => {
               </button>
             </div>
 
-            {/* Primary Action Button */}
+            {/* Primary Action Button (en móvil vive dentro del menú desplegable para no saturar la barra superior) */}
             {currentRole === 'CLIENTE' ? (
               <button
                 onClick={() => setActiveView('disponibilidad')}
-                className="px-3.5 py-1.5 sm:px-4 sm:py-2 text-xs font-semibold tracking-wide text-white bg-amber-700 hover:bg-amber-800 active:scale-98 rounded-lg shadow-xs transition-all whitespace-nowrap shrink-0"
+                className="hidden sm:inline-flex px-3.5 py-1.5 sm:px-4 sm:py-2 text-xs font-semibold tracking-wide text-white bg-amber-700 hover:bg-amber-800 active:scale-98 rounded-lg shadow-xs transition-all whitespace-nowrap shrink-0"
               >
                 Reservar Ahora
               </button>
             ) : (
               <button
                 onClick={() => setActiveView('admin-reservas')}
-                className="px-3.5 py-1.5 sm:px-4 sm:py-2 text-xs font-semibold tracking-wide text-white bg-stone-900 hover:bg-stone-800 active:scale-98 rounded-lg shadow-xs transition-all whitespace-nowrap shrink-0"
+                className="hidden sm:inline-flex px-3.5 py-1.5 sm:px-4 sm:py-2 text-xs font-semibold tracking-wide text-white bg-stone-900 hover:bg-stone-800 active:scale-98 rounded-lg shadow-xs transition-all whitespace-nowrap shrink-0"
               >
                 Nueva Reserva
               </button>

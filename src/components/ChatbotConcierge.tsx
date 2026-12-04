@@ -155,7 +155,7 @@ export const ChatbotConcierge: React.FC<ChatbotConciergeProps> = ({
             initial={{ opacity: 0, y: 20, scale: 0.95 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 20, scale: 0.95 }}
-            className="w-[90vw] sm:w-96 h-[520px] bg-white rounded-3xl shadow-2xl border border-stone-200 flex flex-col overflow-hidden"
+            className="w-[calc(100vw-2rem)] sm:w-96 h-[75vh] max-h-[520px] bg-white rounded-3xl shadow-2xl border border-stone-200 flex flex-col overflow-hidden"
           >
             {/* Header */}
             <div className="bg-stone-900 text-white p-4 flex items-center justify-between border-b border-stone-800">

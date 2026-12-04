@@ -647,7 +647,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
               </div>
 
               {/* Selector de Método */}
-              <div className="grid grid-cols-3 gap-2">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
                 {[
                   { id: 'TARJETA', label: 'Tarjeta Crédito/Débito', icon: CreditCard },
                   { id: 'TRANSFERENCIA', label: 'PSE / Transferencia', icon: Building },

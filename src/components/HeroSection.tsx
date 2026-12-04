@@ -55,7 +55,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onSearch }) => {
   };
 
   return (
-    <section className="relative min-h-[620px] lg:min-h-[680px] flex items-center justify-center overflow-hidden">
+    <section className="relative min-h-[520px] sm:min-h-[620px] lg:min-h-[680px] flex items-center justify-center overflow-hidden">
       {/* Background Image with WebP format, Fallback, LCP High Fetch Priority and Explicit Dimensions */}
       <div className="absolute inset-0 z-0">
         <picture>
@@ -88,7 +88,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onSearch }) => {
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.55 }}
-            className="flex items-center justify-center lg:justify-start gap-2 text-xs font-semibold tracking-widest uppercase text-amber-300 mb-4"
+            className="flex flex-wrap items-center justify-center lg:justify-start gap-x-2 gap-y-1 text-[11px] sm:text-xs font-semibold tracking-widest uppercase text-amber-300 mb-4"
           >
             <span>Hospitalidad Colombiana</span>
             <span aria-hidden="true">·</span>
