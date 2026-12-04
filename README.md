@@ -2,26 +2,32 @@
 
 Sistema integral de reservas y gestión hotelera desarrollado para **Alborada Hotel Boutique**. Proporciona a los clientes una plataforma en línea intuitiva para consultar disponibilidad y reservar habitaciones en tiempo real, e incorpora un panel administrativo completo para el control de inventario, ocupación y estados de reserva.
 
+### Demo en Vivo (Producción en Render Linux)
+* **Aplicación Web (Frontend):** [https://alborada-hotel-frontend-fd1k.onrender.com](https://alborada-hotel-frontend-fd1k.onrender.com)
+* **Documentación Interactiva API (Swagger UI):** [https://alborada-hotel-backend-fd1k.onrender.com/swagger-ui.html](https://alborada-hotel-backend-fd1k.onrender.com/swagger-ui.html)
+
+> *Nota: Al operar en el plan gratuito de Render, si el servidor estuvo inactivo puede tardar ~30–45 segundos en despertar en la primera carga.*
+
 ---
 
 ## Características Principales
 
-- **Catálogo de Habitaciones**: Visualización de 30 habitaciones distribuidas en 3 pisos, con fotos de alta resolución, capacidades, servicios incluidos y tarifas en pesos colombianos (COP).
-- **Motor de Disponibilidad en Tiempo Real (RN01)**: Algoritmo de no superposición $[fecha\_entrada, fecha\_salida)$ que impide el overbooking y permite check-in el mismo día del check-out de otra reserva.
-- **Flujo de Reserva Intuitivo**: Cálculo instantáneo del número de noches y total a pagar en el servidor, formulario modal y generación de código oficial único (`ALB-XXXXX`).
-- **Portal del Huésped ("Mis Reservas")**: Historial de reservas con seguimiento de estados y política de cancelación anticipada (hasta 48 horas antes del check-in).
-- **Panel Administrativo Completo**: Métricas clave (tasa de ocupación, inventario disponible/en mantenimiento, ingresos estimados), matriz de distribución por pisos y control de estados de reservas.
-- **Suite de Pruebas Automatizadas**: 12 pruebas unitarias y de reglas de negocio integradas con Vitest.
+- **Catálogo de Habitaciones**: Visualización de 30 habitaciones distribuidas en 3 pisos, con fotos locales optimizadas (`.jpg` + `.webp`), capacidades, servicios incluidos y tarifas en pesos colombianos (COP).
+- **Motor de Disponibilidad en Tiempo Real (RN01)**: Algoritmo de no superposición `[fecha_entrada, fecha_salida)` que impide el overbooking y permite check-in el mismo día del check-out de otra reserva.
+- **Flujo de Reserva Intuitivo**: Cálculo instantáneo de noches y total, cupones de descuento, pasarela con Algoritmo de Luhn, cumplimiento Ley 1581 y generación de comprobante oficial en PDF con código QR.
+- **Portal del Huésped ("Mis Reservas")**: Historial de reservas con seguimiento de estados, abonos, reseñas y política de cancelación anticipada (48 horas antes del check-in).
+- **Panel Administrativo y Recepción (RBAC)**: Dashboard gerencial con KPIs, Check-In con asignación de llave RFID, control de caja, calendario Gantt y Concierge Virtual.
+- **Suite de Pruebas Automatizadas**: **147 pruebas aprobadas** (126 en Frontend con Vitest + 21 en Backend con JUnit 5).
 
 ---
 
 ## Stack Tecnológico
 
-- **Frontend**: React 19, TypeScript, Vite.
-- **Estilos & Animaciones**: Tailwind CSS v4, Lucide Icons, Motion UI.
-- **Backend (API REST)**: Node.js, Express, Zod, JWT, bcrypt.
-- **Base de Datos**: PostgreSQL (Restricciones temporales con `btree_gist`).
-- **Aseguramiento de Calidad**: Vitest.
+- **Frontend**: React 19, TypeScript, Vite 8, Tailwind CSS v4, Lucide Icons, Motion UI, jsPDF.
+- **Backend (API REST)**: Java 21 LTS, Spring Boot 3.3.5, Spring Security 6, Spring Data JPA, JWT (HMAC-SHA256), BCrypt (costo 12), OpenAPI 3 / Swagger UI.
+- **Base de Datos**: PostgreSQL 16 (3FN) y H2 embebida para desarrollo rápido.
+- **Despliegue & Infraestructura**: Docker Multi-Stage, Nginx Alpine, Docker Compose y Render Linux.
+- **Aseguramiento de Calidad**: Vitest (Frontend) y JUnit 5 / Mockito (Backend).
 
 ---
 
