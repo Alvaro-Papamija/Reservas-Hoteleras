@@ -70,24 +70,32 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onSearch }) => {
             fetchPriority="high"
             width={1920}
             height={1080}
-            className="w-full h-full object-cover object-center scale-105 transform motion-safe:transition-transform motion-safe:duration-1000"
+            className="w-full h-full object-cover object-center animate-ken-burns"
           />
         </picture>
         {/* Measured dark scrim for 4.5:1 WCAG contrast */}
         <div className="absolute inset-0 bg-gradient-to-t from-stone-950/90 via-stone-950/50 to-stone-900/30" />
+        {/* Ambient golden luxury orbs */}
+        <div className="ambient-orb -top-24 -right-20" />
+        <div className="ambient-orb -bottom-28 -left-24" style={{ animationDelay: '-5.5s' }} />
       </div>
 
       {/* Main Content */}
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 text-center lg:text-left flex flex-col justify-between h-full">
         <div className="max-w-3xl mb-12">
           {/* Quiet editorial text kicker (no pill boxes) */}
-          <div className="flex items-center justify-center lg:justify-start gap-2 text-xs font-semibold tracking-widest uppercase text-amber-300 mb-4">
+          <motion.div
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.55 }}
+            className="flex items-center justify-center lg:justify-start gap-2 text-xs font-semibold tracking-widest uppercase text-amber-300 mb-4"
+          >
             <span>Hospitalidad Colombiana</span>
             <span aria-hidden="true">·</span>
             <span>Arquitectura Sensorial</span>
             <span aria-hidden="true">·</span>
             <span>30 Suites Exclusivas</span>
-          </div>
+          </motion.div>
 
           <motion.h1
             initial={{ opacity: 0, y: 16 }}

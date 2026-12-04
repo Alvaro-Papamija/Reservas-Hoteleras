@@ -218,7 +218,7 @@ const MainApp: React.FC = () => {
                   </div>
 
                   {/* Photo Mosaic with WebP & Lazy Loading */}
-                  <div className="relative aspect-[4/3] rounded-3xl overflow-hidden shadow-2xl border border-stone-800">
+                  <div className="relative aspect-[4/3] rounded-3xl overflow-hidden shadow-2xl border border-stone-800 group">
                     <picture>
                       <source
                         srcSet="/images/suite_presidencial_lujo_1794431399634.webp"
@@ -231,7 +231,7 @@ const MainApp: React.FC = () => {
                         loading="lazy"
                         width={800}
                         height={600}
-                        className="w-full h-full object-cover"
+                        className="w-full h-full object-cover group-hover:scale-106 transition-transform duration-700 ease-out"
                       />
                     </picture>
                   </div>

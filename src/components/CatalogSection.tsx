@@ -169,7 +169,7 @@ export const CatalogSection: React.FC<CatalogSectionProps> = ({
 
       {/* Rooms Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-        {filteredRooms.map((hab) => {
+        {filteredRooms.map((hab, idx) => {
           const tipo = getTipo(hab.id_tipo);
           const precio = tipo ? tipo.precio_base : 180000;
           const statusStyle = getEstadoHabitacionColor(hab.estado);
@@ -178,10 +178,11 @@ export const CatalogSection: React.FC<CatalogSectionProps> = ({
             <motion.div
               key={hab.id_habitacion}
               layout
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.25 }}
-              className="bg-white rounded-2xl overflow-hidden border border-stone-200/90 shadow-xs hover:shadow-md transition-all flex flex-col group"
+              initial={{ opacity: 0, y: 22 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.1 }}
+              transition={{ duration: 0.45, delay: Math.min((idx % 6) * 0.06, 0.3), ease: [0.16, 1, 0.3, 1] }}
+              className="bg-white rounded-2xl overflow-hidden border border-stone-200/90 shadow-xs luxury-card flex flex-col group"
             >
               {/* Image with 65-75% height proportion, WebP with fallback, and native lazy loading */}
               <div className="relative aspect-[4/3] overflow-hidden bg-stone-100">
@@ -199,7 +200,7 @@ export const CatalogSection: React.FC<CatalogSectionProps> = ({
                     loading="lazy"
                     width={400}
                     height={300}
-                    className="w-full h-full object-cover group-hover:scale-103 transition-transform duration-500"
+                    className="w-full h-full object-cover group-hover:scale-107 transition-transform duration-700 ease-out"
                   />
                 </picture>
                 {/* Clean Top Tags */}
