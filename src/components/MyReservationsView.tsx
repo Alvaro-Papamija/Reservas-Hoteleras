@@ -411,7 +411,7 @@ export const MyReservationsView: React.FC<MyReservationsViewProps> = ({ onExplor
       {selectedReservaForRating && (
         <div
           className="fixed inset-0 z-50 flex items-start justify-center p-3 sm:p-6 overflow-y-auto bg-stone-950/70 backdrop-blur-xs"
-          onClick={(e) => {
+          onMouseDown={(e) => {
             if (e.target === e.currentTarget) setSelectedReservaForRating(null);
           }}
           role="dialog"
@@ -521,7 +521,7 @@ export const MyReservationsView: React.FC<MyReservationsViewProps> = ({ onExplor
       {selectedReservaForCancel && (
         <div
           className="fixed inset-0 z-50 flex items-start justify-center p-3 sm:p-6 overflow-y-auto bg-stone-950/70 backdrop-blur-xs"
-          onClick={(e) => {
+          onMouseDown={(e) => {
             if (e.target === e.currentTarget) setSelectedReservaForCancel(null);
           }}
           role="dialog"
@@ -602,7 +602,7 @@ export const MyReservationsView: React.FC<MyReservationsViewProps> = ({ onExplor
       {selectedReservaForPayment && (
         <div
           className="fixed inset-0 z-50 flex items-start justify-center p-3 sm:p-6 bg-stone-950/75 backdrop-blur-xs overflow-y-auto"
-          onClick={(e) => {
+          onMouseDown={(e) => {
             if (e.target === e.currentTarget) setSelectedReservaForPayment(null);
           }}
           role="dialog"

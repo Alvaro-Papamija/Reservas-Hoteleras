@@ -61,7 +61,7 @@ export const BookingConfirmationModal: React.FC<BookingConfirmationModalProps> =
   return (
     <div
       className="fixed inset-0 z-50 flex items-start justify-center p-3 sm:p-6 overflow-y-auto bg-stone-950/80 backdrop-blur-xs"
-      onClick={(e) => {
+      onMouseDown={(e) => {
         if (e.target === e.currentTarget) onContinueBrowsing();
       }}
       role="dialog"

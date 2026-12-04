@@ -79,7 +79,7 @@ export const AIRecommendationModal: React.FC<AIRecommendationModalProps> = ({
     <AnimatePresence>
       <div
         className="fixed inset-0 z-50 flex items-start justify-center p-3 sm:p-6 bg-stone-950/75 backdrop-blur-xs overflow-y-auto"
-        onClick={(e) => {
+        onMouseDown={(e) => {
           if (e.target === e.currentTarget) onClose();
         }}
         role="dialog"

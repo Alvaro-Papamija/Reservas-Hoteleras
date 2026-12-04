@@ -426,7 +426,7 @@ export const AdminReservationsView: React.FC = () => {
       {reservaParaPago && (
         <div
           className="fixed inset-0 z-50 flex items-start justify-center p-3 sm:p-6 overflow-y-auto bg-stone-950/70 backdrop-blur-xs"
-          onClick={(e) => {
+          onMouseDown={(e) => {
             if (e.target === e.currentTarget) setReservaParaPago(null);
           }}
           role="dialog"
@@ -527,7 +527,7 @@ export const AdminReservationsView: React.FC = () => {
       {reservaParaCheckIn && (
         <div
           className="fixed inset-0 z-50 flex items-start justify-center p-3 sm:p-6 overflow-y-auto bg-stone-950/70 backdrop-blur-xs"
-          onClick={(e) => {
+          onMouseDown={(e) => {
             if (e.target === e.currentTarget) setReservaParaCheckIn(null);
           }}
           role="dialog"
@@ -603,7 +603,7 @@ export const AdminReservationsView: React.FC = () => {
       {reservaParaModificar && (
         <div
           className="fixed inset-0 z-50 flex items-start justify-center p-3 sm:p-6 overflow-y-auto bg-stone-950/70 backdrop-blur-xs"
-          onClick={(e) => {
+          onMouseDown={(e) => {
             if (e.target === e.currentTarget) setReservaParaModificar(null);
           }}
           role="dialog"
@@ -690,7 +690,7 @@ export const AdminReservationsView: React.FC = () => {
       {selectedReserva && (
         <div
           className="fixed inset-0 z-50 flex items-start justify-center p-3 sm:p-6 overflow-y-auto bg-stone-950/70 backdrop-blur-xs"
-          onClick={(e) => {
+          onMouseDown={(e) => {
             if (e.target === e.currentTarget) setSelectedReserva(null);
           }}
           role="dialog"
