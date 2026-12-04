@@ -122,5 +122,12 @@ describe('Módulo de Autenticación & Seguridad OWASP', () => {
       expect(loginRes.success).toBe(true);
       expect(loginRes.user?.correo).toBe('william123@gmail.com');
     });
+
+    it('debe autenticar correctamente a la cuenta oficial de Recepción (recepcion@hotelalborada.com)', async () => {
+      const res = await AuthService.login('recepcion@hotelalborada.com', 'Recepcion123*');
+      expect(res.success).toBe(true);
+      expect(res.user?.rol).toBe('RECEPCIONISTA');
+      expect(res.user?.nombre).toBe('Carolina Méndez');
+    });
   });
 });

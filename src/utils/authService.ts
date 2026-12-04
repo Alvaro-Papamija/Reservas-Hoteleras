@@ -337,6 +337,16 @@ export class AuthService {
           estado: true,
         },
       },
+      'recepcion@hotelalborada.com': {
+        pass: 'Recepcion123*',
+        user: {
+          id_usuario: 4,
+          nombre: 'Carolina Méndez',
+          correo: 'recepcion@hotelalborada.com',
+          rol: 'RECEPCIONISTA',
+          estado: true,
+        },
+      },
       'laura.gomez@ejemplo.com': {
         pass: 'Cliente123*',
         user: {

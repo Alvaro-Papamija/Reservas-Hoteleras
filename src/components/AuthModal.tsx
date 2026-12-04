@@ -198,6 +198,10 @@ export const AuthModal: React.FC<AuthModalProps> = ({
   };
 
   const handleReset = () => {
+    AuthService.clearFailedAttempts();
+    setIsLocked(false);
+    setLockoutRemaining(0);
+    setGlobalError(null);
     resetToInitialData();
     setResetNotice(true);
     setTimeout(() => setResetNotice(false), 2500);
@@ -578,7 +582,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                         </div>
                         <div>
                           <div className="text-[11px] font-bold text-stone-900">Carolina Méndez (Recepción)</div>
-                          <div className="text-[10px] text-stone-500">recepcion@hotelalborada.com · Front-Desk</div>
+                          <div className="text-[10px] text-stone-500">recepcion@hotelalborada.com · Pass: Recepcion123*</div>
                         </div>
                       </div>
                       <span className="text-[10px] text-amber-800 font-bold">Auto-login</span>
