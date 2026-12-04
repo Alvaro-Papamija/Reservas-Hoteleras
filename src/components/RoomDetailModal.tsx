@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useHotel } from '../context/HotelContext';
 import { Habitacion } from '../types/hotel';
 import { formatCOP, getEstadoHabitacionColor } from '../utils/formatters';
+import { getTodayISO } from '../utils/validators';
 import {
   X,
   BedDouble,
@@ -347,6 +348,7 @@ export const RoomDetailModal: React.FC<RoomDetailModalProps> = ({
                   <label className="text-[11px] text-stone-500 block mb-1">Fecha de Entrada</label>
                   <input
                     type="date"
+                    min={getTodayISO()}
                     value={fechaEntrada}
                     onChange={(e) => setFechaEntrada(e.target.value)}
                     className="w-full px-3 py-2 rounded-lg border border-stone-200 text-xs font-mono-numbers bg-white"
@@ -356,6 +358,7 @@ export const RoomDetailModal: React.FC<RoomDetailModalProps> = ({
                   <label className="text-[11px] text-stone-500 block mb-1">Fecha de Salida</label>
                   <input
                     type="date"
+                    min={fechaEntrada || getTodayISO()}
                     value={fechaSalida}
                     onChange={(e) => setFechaSalida(e.target.value)}
                     className="w-full px-3 py-2 rounded-lg border border-stone-200 text-xs font-mono-numbers bg-white"

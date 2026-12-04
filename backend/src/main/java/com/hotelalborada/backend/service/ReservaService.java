@@ -61,6 +61,9 @@ public class ReservaService {
 
     @Transactional
     public ReservaResponse crear(CrearReservaRequest request) {
+        if (request.getFechaEntrada().isBefore(LocalDate.now())) {
+            throw new IllegalArgumentException("La fecha de entrada no puede ser anterior a la fecha actual.");
+        }
         if (!request.getFechaSalida().isAfter(request.getFechaEntrada())) {
             throw new IllegalArgumentException("La fecha de salida debe ser posterior a la fecha de entrada.");
         }

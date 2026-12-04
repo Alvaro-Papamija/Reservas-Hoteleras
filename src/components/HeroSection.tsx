@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { useHotel } from '../context/HotelContext';
 import { Calendar, Users, BedDouble, Search, ChevronRight, Award, Compass, ShieldCheck } from 'lucide-react';
 import { motion } from 'motion/react';
+import { getTodayISO } from '../utils/validators';
 
 interface HeroSectionProps {
   onSearch: (params: { entrada: string; salida: string; huespedes: number; tipoId?: number }) => void;
@@ -26,8 +27,14 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onSearch }) => {
       return;
     }
 
-    const start = new Date(fechaEntrada);
-    const end = new Date(fechaSalida);
+    const todayISO = getTodayISO();
+    if (fechaEntrada < todayISO) {
+      setErrorMsg('La fecha de entrada no puede ser anterior a la fecha actual.');
+      return;
+    }
+
+    const start = new Date(`${fechaEntrada}T00:00:00`);
+    const end = new Date(`${fechaSalida}T00:00:00`);
 
     if (end <= start) {
       setErrorMsg('La fecha de salida debe ser posterior a la fecha de entrada.');
@@ -118,6 +125,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onSearch }) => {
                 </label>
                 <input
                   type="date"
+                  min={getTodayISO()}
                   value={fechaEntrada}
                   onChange={(e) => setFechaEntrada(e.target.value)}
                   className="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-stone-900 text-sm font-medium focus:ring-2 focus:ring-amber-700/30 focus:border-amber-700 outline-none transition-all font-mono-numbers"
@@ -133,6 +141,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onSearch }) => {
                 </label>
                 <input
                   type="date"
+                  min={fechaEntrada || getTodayISO()}
                   value={fechaSalida}
                   onChange={(e) => setFechaSalida(e.target.value)}
                   className="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-stone-900 text-sm font-medium focus:ring-2 focus:ring-amber-700/30 focus:border-amber-700 outline-none transition-all font-mono-numbers"

@@ -10,6 +10,7 @@ import {
   validateCardExpiry,
   validateCardCVV,
   validateReservationDates,
+  getTodayISO,
   validateGuestCapacity,
 } from '../utils/validators';
 import {
@@ -377,9 +378,19 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                   </label>
                   <input
                     type="date"
+                    min={getTodayISO()}
                     value={fechaEntrada}
                     onChange={(e) => {
-                      setFechaEntrada(e.target.value);
+                      const nextEntrada = e.target.value;
+                      setFechaEntrada(nextEntrada);
+                      if (fechaSalida && nextEntrada >= fechaSalida) {
+                        const nextDay = new Date(`${nextEntrada}T00:00:00`);
+                        nextDay.setDate(nextDay.getDate() + 1);
+                        const y = nextDay.getFullYear();
+                        const m = String(nextDay.getMonth() + 1).padStart(2, '0');
+                        const d = String(nextDay.getDate()).padStart(2, '0');
+                        setFechaSalida(`${y}-${m}-${d}`);
+                      }
                       delete fieldErrors.fechas;
                     }}
                     className={`w-full px-3 py-2 rounded-xl border text-xs font-mono-numbers bg-white focus:ring-1 focus:ring-amber-700 outline-none ${
@@ -395,6 +406,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                   </label>
                   <input
                     type="date"
+                    min={fechaEntrada || getTodayISO()}
                     value={fechaSalida}
                     onChange={(e) => {
                       setFechaSalida(e.target.value);

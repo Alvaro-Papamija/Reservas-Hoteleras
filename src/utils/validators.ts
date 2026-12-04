@@ -205,6 +205,17 @@ export function validateCardCVV(cvv: string, cardBrand?: string): ValidationResu
 }
 
 /**
+ * Retorna la fecha actual local en formato YYYY-MM-DD (sin desfase UTC)
+ */
+export function getTodayISO(): string {
+  const now = new Date();
+  const y = now.getFullYear();
+  const m = String(now.getMonth() + 1).padStart(2, '0');
+  const d = String(now.getDate()).padStart(2, '0');
+  return `${y}-${m}-${d}`;
+}
+
+/**
  * Valida coherencia y rango de fechas de reserva
  */
 export function validateReservationDates(fechaEntrada: string, fechaSalida: string): {
@@ -216,16 +227,19 @@ export function validateReservationDates(fechaEntrada: string, fechaSalida: stri
     return { valid: false, error: 'Las fechas de entrada y salida son requeridas.' };
   }
 
-  const start = new Date(fechaEntrada);
-  const end = new Date(fechaSalida);
+  const startStr = fechaEntrada.split('T')[0];
+  const endStr = fechaSalida.split('T')[0];
+  const start = new Date(`${startStr}T00:00:00`);
+  const end = new Date(`${endStr}T00:00:00`);
 
   if (isNaN(start.getTime()) || isNaN(end.getTime())) {
     return { valid: false, error: 'Las fechas ingresadas no tienen un formato válido (YYYY-MM-DD).' };
   }
 
-  // Normalizar fechas a medianoche local
-  start.setHours(0, 0, 0, 0);
-  end.setHours(0, 0, 0, 0);
+  const today = new Date(`${getTodayISO()}T00:00:00`);
+  if (start.getTime() < today.getTime()) {
+    return { valid: false, error: 'La fecha de entrada no puede ser anterior a la fecha actual.' };
+  }
 
   const diffMs = end.getTime() - start.getTime();
   const noches = Math.round(diffMs / (1000 * 60 * 60 * 24));

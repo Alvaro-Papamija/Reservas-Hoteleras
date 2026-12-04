@@ -80,8 +80,13 @@ describe('Sprint 3: Pruebas de Integración y Validaciones de Producción', () =
       expect(inverted.valid).toBe(false);
 
       // Estancia mayor a 30 noches -> requiere consulta especial
-      const tooLong = validateReservationDates('2026-12-01', '2027-01-15');
+      const tooLong = validateReservationDates('2026-12-10', '2027-01-20');
       expect(tooLong.valid).toBe(false);
+
+      // Fecha de entrada anterior a hoy -> inválido
+      const pastDate = validateReservationDates('2020-01-01', '2020-01-05');
+      expect(pastDate.valid).toBe(false);
+      expect(pastDate.error).toContain('anterior a la fecha actual');
     });
 
     it('debe rechazar huéspedes cuando superan la capacidad máxima de la suite', () => {

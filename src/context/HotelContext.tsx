@@ -842,14 +842,20 @@ export const HotelProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     const fecha_entrada = data.fecha_entrada || (data as any).fechaEntrada;
     const fecha_salida = (data.fecha_salida || data.fechaSalida) as string;
 
-    // Validation 1: Dates
-    const start = new Date(fecha_entrada);
-    const end = new Date(fecha_salida);
+    // Validation 1: Dates (sin permitir fechas anteriores a hoy)
+    const startStr = (fecha_entrada || '').split('T')[0];
+    const endStr = (fecha_salida || '').split('T')[0];
+    const start = new Date(`${startStr}T00:00:00`);
+    const end = new Date(`${endStr}T00:00:00`);
     const today = new Date();
     today.setHours(0, 0, 0, 0);
 
-    if (isNaN(start.getTime()) || isNaN(end.getTime())) {
+    if (!startStr || !endStr || isNaN(start.getTime()) || isNaN(end.getTime())) {
       return { success: false, error: 'Las fechas seleccionadas no tienen un formato válido.' };
+    }
+
+    if (start.getTime() < today.getTime()) {
+      return { success: false, error: 'La fecha de entrada no puede ser anterior a la fecha actual.' };
     }
 
     if (end.getTime() <= start.getTime()) {

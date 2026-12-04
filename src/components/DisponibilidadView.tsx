@@ -3,6 +3,7 @@ import { useHotel } from '../context/HotelContext';
 import { useDebounce } from '../hooks/useDebounce';
 import { Habitacion } from '../types/hotel';
 import { formatCOP, formatDateDMY } from '../utils/formatters';
+import { getTodayISO } from '../utils/validators';
 import {
   Calendar,
   Users,
@@ -98,6 +99,7 @@ export const DisponibilidadView: React.FC<DisponibilidadViewProps> = ({
             </label>
             <input
               type="date"
+              min={getTodayISO()}
               value={entrada}
               onChange={(e) => setEntrada(e.target.value)}
               className="w-full px-3 py-2 rounded-lg border border-stone-200 text-sm font-medium focus:ring-1 focus:ring-amber-700 outline-none font-mono-numbers"
@@ -110,6 +112,7 @@ export const DisponibilidadView: React.FC<DisponibilidadViewProps> = ({
             </label>
             <input
               type="date"
+              min={entrada || getTodayISO()}
               value={salida}
               onChange={(e) => setSalida(e.target.value)}
               className="w-full px-3 py-2 rounded-lg border border-stone-200 text-sm font-medium focus:ring-1 focus:ring-amber-700 outline-none font-mono-numbers"
