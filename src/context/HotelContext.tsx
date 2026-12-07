@@ -321,6 +321,10 @@ export const HotelProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       if (activeView === 'inicio' || activeView === 'mis-reservas') {
         setActiveView('admin-dashboard');
       }
+    } else if (role === 'RECEPCIONISTA') {
+      const recepUser = INITIAL_USUARIOS.find((u) => u.rol === 'RECEPCIONISTA') || INITIAL_USUARIOS[0];
+      setCurrentUser(recepUser);
+      setActiveView('admin-reservas');
     } else {
       setCurrentUser(INITIAL_USUARIOS[1]); // Laura Gómez
       if (activeView.startsWith('admin-')) {
@@ -337,6 +341,8 @@ export const HotelProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       setIsAuthenticated(true);
       if (user.rol === 'ADMINISTRADOR') {
         setActiveView('admin-dashboard');
+      } else if (user.rol === 'RECEPCIONISTA') {
+        setActiveView('admin-reservas');
       } else {
         setActiveView('inicio');
       }
@@ -360,6 +366,8 @@ export const HotelProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       setIsAuthenticated(true);
       if (userObj.rol === 'ADMINISTRADOR') {
         setActiveView('admin-dashboard');
+      } else if (userObj.rol === 'RECEPCIONISTA') {
+        setActiveView('admin-reservas');
       }
     }
     return res;
@@ -921,7 +929,7 @@ export const HotelProvider: React.FC<{ children: React.ReactNode }> = ({ childre
 
     // Target Client
     let targetCliente = currentCliente;
-    if (cliente_override && (!targetCliente || currentRole === 'ADMINISTRADOR')) {
+    if (cliente_override && (!targetCliente || currentRole === 'ADMINISTRADOR' || currentRole === 'RECEPCIONISTA')) {
       const newId = Math.max(0, ...clientes.map((c) => c.id_cliente)) + 1;
       targetCliente = {
         id_cliente: newId,

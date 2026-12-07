@@ -273,10 +273,10 @@ const MainApp: React.FC = () => {
           />
         )}
 
-        {/* Guest View: Mis Reservas (Protected: Requiere Huésped o Administrador autenticado) */}
+        {/* Guest View: Mis Reservas (Protected: Requiere usuario autenticado) */}
         {activeView === 'mis-reservas' && (
           <RoleGuard
-            allowedRoles={['CLIENTE', 'ADMINISTRADOR']}
+            allowedRoles={['CLIENTE', 'RECEPCIONISTA', 'ADMINISTRADOR']}
             requireAuth={true}
             onOpenAuth={() => setIsAuthModalOpen(true)}
           >
@@ -313,7 +313,7 @@ const MainApp: React.FC = () => {
         )}
         {activeView === 'admin-reservas' && (
           <RoleGuard
-            allowedRoles={['ADMINISTRADOR']}
+            allowedRoles={['ADMINISTRADOR', 'RECEPCIONISTA']}
             requireAuth={true}
             onOpenAuth={() => setIsAuthModalOpen(true)}
           >
@@ -324,7 +324,7 @@ const MainApp: React.FC = () => {
         )}
         {activeView === 'admin-calendario' && (
           <RoleGuard
-            allowedRoles={['ADMINISTRADOR']}
+            allowedRoles={['ADMINISTRADOR', 'RECEPCIONISTA']}
             requireAuth={true}
             onOpenAuth={() => setIsAuthModalOpen(true)}
           >
@@ -335,7 +335,7 @@ const MainApp: React.FC = () => {
         )}
         {activeView === 'admin-clientes' && (
           <RoleGuard
-            allowedRoles={['ADMINISTRADOR']}
+            allowedRoles={['ADMINISTRADOR', 'RECEPCIONISTA']}
             requireAuth={true}
             onOpenAuth={() => setIsAuthModalOpen(true)}
           >
