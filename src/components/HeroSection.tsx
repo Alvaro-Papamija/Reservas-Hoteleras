@@ -74,7 +74,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onSearch }) => {
           />
         </picture>
         {/* Measured dark scrim for 4.5:1 WCAG contrast */}
-        <div className="absolute inset-0 bg-gradient-to-t from-stone-950/90 via-stone-950/50 to-stone-900/30" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#161412]/94 via-[#161412]/55 to-[#161412]/30" />
         {/* Ambient golden luxury orbs */}
         <div className="ambient-orb -top-24 -right-20" />
         <div className="ambient-orb -bottom-28 -left-24" style={{ animationDelay: '-5.5s' }} />
@@ -83,12 +83,15 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onSearch }) => {
       {/* Main Content */}
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 text-center lg:text-left flex flex-col justify-between h-full">
         <div className="max-w-3xl mb-12">
-          {/* Quiet editorial text kicker (no pill boxes) */}
+          {/* Quiet editorial text kicker with hairline */}
+          <div className="flex justify-center lg:justify-start mb-3">
+            <span className="gold-hairline" />
+          </div>
           <motion.div
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.55 }}
-            className="flex flex-wrap items-center justify-center lg:justify-start gap-x-2 gap-y-1 text-[11px] sm:text-xs font-semibold tracking-widest uppercase text-amber-300 mb-4"
+            className="flex flex-wrap items-center justify-center lg:justify-start gap-x-2 gap-y-1 text-[11px] sm:text-xs font-semibold tracking-widest uppercase text-[#E5C16C] mb-4"
           >
             <span>Hospitalidad Colombiana</span>
             <span aria-hidden="true">·</span>
@@ -110,7 +113,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onSearch }) => {
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.1 }}
-            className="text-base sm:text-lg text-stone-200/90 font-normal leading-relaxed max-w-2xl"
+            className="text-base sm:text-lg text-[#F0EAE0]/90 font-normal leading-relaxed max-w-2xl"
           >
             Descubre un refugio de diseño con piscina sinfín, gastronomía autóctona y terrazas panorámicas. Reserva directamente con disponibilidad garantizada y sin intermediarios.
           </motion.p>
@@ -121,14 +124,14 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onSearch }) => {
           initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.2 }}
-          className="bg-white/95 backdrop-blur-md rounded-2xl p-4 sm:p-6 shadow-2xl border border-stone-200/60 max-w-5xl mx-auto lg:mx-0 w-full"
+          className="surface-floating backdrop-blur-xl rounded-[28px] p-5 sm:p-7 max-w-5xl mx-auto lg:mx-0 w-full"
         >
           <form onSubmit={handleSubmit} className="space-y-4">
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
               {/* Check-in */}
               <div className="flex flex-col text-left">
-                <label className="text-xs font-semibold text-stone-700 uppercase tracking-wider mb-1.5 flex items-center gap-1.5">
-                  <Calendar className="w-3.5 h-3.5 text-amber-700" />
+                <label className="text-[11px] font-semibold text-[#5C554E] uppercase tracking-wider mb-1.5 flex items-center gap-1.5">
+                  <Calendar className="w-3.5 h-3.5 text-[#9A4319]" />
                   <span>Fecha de Entrada</span>
                 </label>
                 <input
@@ -136,15 +139,15 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onSearch }) => {
                   min={getTodayISO()}
                   value={fechaEntrada}
                   onChange={(e) => setFechaEntrada(e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-stone-900 text-sm font-medium focus:ring-2 focus:ring-amber-700/30 focus:border-amber-700 outline-none transition-all font-mono-numbers"
+                  className="w-full px-3.5 py-2.5 rounded-2xl bg-[#FAF8F4] border border-[#E5DDD2] text-[#1F1B18] text-sm font-medium focus:bg-white focus:ring-2 focus:ring-[#9A4319]/25 focus:border-[#9A4319] outline-none transition-colors font-mono-numbers"
                   required
                 />
               </div>
 
               {/* Check-out */}
               <div className="flex flex-col text-left">
-                <label className="text-xs font-semibold text-stone-700 uppercase tracking-wider mb-1.5 flex items-center gap-1.5">
-                  <Calendar className="w-3.5 h-3.5 text-amber-700" />
+                <label className="text-[11px] font-semibold text-[#5C554E] uppercase tracking-wider mb-1.5 flex items-center gap-1.5">
+                  <Calendar className="w-3.5 h-3.5 text-[#9A4319]" />
                   <span>Fecha de Salida</span>
                 </label>
                 <input
@@ -152,21 +155,21 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onSearch }) => {
                   min={fechaEntrada || getTodayISO()}
                   value={fechaSalida}
                   onChange={(e) => setFechaSalida(e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-stone-900 text-sm font-medium focus:ring-2 focus:ring-amber-700/30 focus:border-amber-700 outline-none transition-all font-mono-numbers"
+                  className="w-full px-3.5 py-2.5 rounded-2xl bg-[#FAF8F4] border border-[#E5DDD2] text-[#1F1B18] text-sm font-medium focus:bg-white focus:ring-2 focus:ring-[#9A4319]/25 focus:border-[#9A4319] outline-none transition-colors font-mono-numbers"
                   required
                 />
               </div>
 
               {/* Guests */}
               <div className="flex flex-col text-left">
-                <label className="text-xs font-semibold text-stone-700 uppercase tracking-wider mb-1.5 flex items-center gap-1.5">
-                  <Users className="w-3.5 h-3.5 text-amber-700" />
+                <label className="text-[11px] font-semibold text-[#5C554E] uppercase tracking-wider mb-1.5 flex items-center gap-1.5">
+                  <Users className="w-3.5 h-3.5 text-[#9A4319]" />
                   <span>Huéspedes</span>
                 </label>
                 <select
                   value={huespedes}
                   onChange={(e) => setHuespedes(Number(e.target.value))}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-stone-900 text-sm font-medium focus:ring-2 focus:ring-amber-700/30 focus:border-amber-700 outline-none transition-all"
+                  className="w-full px-3.5 py-2.5 rounded-2xl bg-[#FAF8F4] border border-[#E5DDD2] text-[#1F1B18] text-sm font-medium focus:bg-white focus:ring-2 focus:ring-[#9A4319]/25 focus:border-[#9A4319] outline-none transition-colors"
                 >
                   <option value={1}>1 Huésped</option>
                   <option value={2}>2 Huéspedes</option>
@@ -178,14 +181,14 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onSearch }) => {
 
               {/* Room type filter (optional) */}
               <div className="flex flex-col text-left">
-                <label className="text-xs font-semibold text-stone-700 uppercase tracking-wider mb-1.5 flex items-center gap-1.5">
-                  <BedDouble className="w-3.5 h-3.5 text-amber-700" />
+                <label className="text-[11px] font-semibold text-[#5C554E] uppercase tracking-wider mb-1.5 flex items-center gap-1.5">
+                  <BedDouble className="w-3.5 h-3.5 text-[#9A4319]" />
                   <span>Tipo de Habitación</span>
                 </label>
                 <select
                   value={tipoId || ''}
                   onChange={(e) => setTipoId(e.target.value ? Number(e.target.value) : undefined)}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-stone-900 text-sm font-medium focus:ring-2 focus:ring-amber-700/30 focus:border-amber-700 outline-none transition-all"
+                  className="w-full px-3.5 py-2.5 rounded-2xl bg-[#FAF8F4] border border-[#E5DDD2] text-[#1F1B18] text-sm font-medium focus:bg-white focus:ring-2 focus:ring-[#9A4319]/25 focus:border-[#9A4319] outline-none transition-colors"
                 >
                   <option value="">Todas las opciones</option>
                   {tipos.map((t) => (
@@ -199,21 +202,21 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onSearch }) => {
 
             {/* Error banner if invalid dates */}
             {errorMsg && (
-              <div className="p-3 rounded-lg bg-rose-50 border border-rose-200 text-rose-800 text-xs font-medium text-left">
+              <div className="p-3.5 rounded-xl bg-[#FDECEC] border border-[#F3C5C7] text-[#B4232A] text-xs font-medium text-left">
                 {errorMsg}
               </div>
             )}
 
             {/* Bottom action row */}
-            <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-2 border-t border-stone-200/60">
-              <div className="flex items-center gap-2 text-xs text-stone-500">
-                <ShieldCheck className="w-4 h-4 text-emerald-600" />
+            <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-3 border-t border-[#EFE9DF]">
+              <div className="flex items-center gap-2 text-xs text-[#5C554E]">
+                <ShieldCheck className="w-4 h-4 text-[#1E6B47]" />
                 <span>Garantía de mejor tarifa directa · Sin comisiones ocultas</span>
               </div>
 
               <button
                 type="submit"
-                className="w-full sm:w-auto px-8 py-3 rounded-xl bg-amber-700 hover:bg-amber-800 text-white font-semibold text-sm shadow-md transition-all flex items-center justify-center gap-2 shrink-0 group active:scale-98"
+                className="w-full sm:w-auto px-8 py-3.5 rounded-2xl btn-terracotta text-white font-semibold text-sm flex items-center justify-center gap-2 shrink-0 group"
               >
                 <Search className="w-4 h-4" />
                 <span>Consultar Disponibilidad</span>

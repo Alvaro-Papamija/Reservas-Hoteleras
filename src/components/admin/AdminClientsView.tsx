@@ -92,26 +92,27 @@ export const AdminClientsView: React.FC = () => {
   return (
     <div className="py-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 border-b border-stone-200">
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 border-b border-[#E5DDD2]">
         <div>
-          <div className="text-xs font-semibold uppercase tracking-wider text-amber-800 mb-1">
+          <span className="gold-hairline mb-2.5 block" />
+          <div className="text-xs font-semibold uppercase tracking-wider text-[#9A4319] mb-1">
             Gestión de Relación con Huéspedes (CRM)
           </div>
-          <h1 className="text-3xl font-display font-bold text-stone-900 tracking-tight">
+          <h1 className="text-3xl font-display font-bold text-[#1F1B18] tracking-tight">
             Directorio de Clientes ({clientes.length})
           </h1>
-          <p className="text-sm text-stone-600 mt-1">
+          <p className="text-sm text-[#5C554E] mt-1">
             Fichas de identificación, historial de estancias y datos de contacto de viajeros registrados.
           </p>
         </div>
 
-        <div className="flex items-center gap-3">
+        <div className="flex flex-wrap items-center gap-3">
           <button
             onClick={() => {
               setFormError(null);
               setShowModalCrear(true);
             }}
-            className="px-4 py-2 bg-amber-700 hover:bg-amber-800 text-white rounded-xl text-xs font-bold transition-all shadow-xs flex items-center gap-1.5 shrink-0"
+            className="px-4 py-2.5 btn-terracotta text-white rounded-xl text-xs font-bold flex items-center gap-1.5 shrink-0"
           >
             <UserPlus className="w-3.5 h-3.5" />
             <span>Registrar Huésped</span>
@@ -119,13 +120,13 @@ export const AdminClientsView: React.FC = () => {
 
           {/* Search */}
           <div className="relative w-full sm:w-64">
-            <Search className="w-4 h-4 absolute left-3 top-2.5 text-stone-400" />
+            <Search className="w-4 h-4 absolute left-3 top-2.5 text-[#5C554E]" />
             <input
               type="text"
               placeholder="Buscar por nombre, cédula o email..."
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              className="w-full pl-9 pr-3 py-2 rounded-xl border border-stone-200 text-xs outline-none focus:ring-1 focus:ring-amber-700 bg-white"
+              className="w-full pl-9 pr-3 py-2 rounded-xl border border-[#E5DDD2] bg-white text-[#1F1B18] text-xs outline-none focus:ring-2 focus:ring-[#9A4319]/25 focus:border-[#9A4319] transition-colors"
             />
           </div>
         </div>
@@ -133,9 +134,9 @@ export const AdminClientsView: React.FC = () => {
 
       {/* Notifications */}
       {formSuccess && (
-        <div className="p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-medium flex items-center justify-between">
+        <div className="p-4 rounded-2xl bg-[#E7F4ED] border border-[#BBE0CB] text-[#1E6B47] text-xs font-medium flex items-center justify-between">
           <span>{formSuccess}</span>
-          <button onClick={() => setFormSuccess(null)} className="text-emerald-500 hover:text-emerald-700">
+          <button onClick={() => setFormSuccess(null)} className="text-[#1E6B47] hover:opacity-75">
             <X className="w-4 h-4" />
           </button>
         </div>
@@ -152,41 +153,41 @@ export const AdminClientsView: React.FC = () => {
           return (
             <div
               key={cliente.id_cliente}
-              className="bg-white rounded-2xl p-5 border border-stone-200/90 shadow-xs hover:border-stone-300 transition-all flex flex-col justify-between"
+              className="surface-card luxury-card rounded-3xl p-6 flex flex-col justify-between"
             >
               <div>
-                <div className="flex items-start justify-between mb-3">
-                  <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-xl bg-amber-100 text-amber-900 flex items-center justify-center font-bold text-sm">
+                <div className="flex items-start justify-between mb-3 gap-2">
+                  <div className="flex items-center gap-3 min-w-0">
+                    <div className="w-11 h-11 rounded-2xl bg-[#F5E9D0] text-[#9A4319] ring-1 ring-[#C89B3C]/30 flex items-center justify-center font-bold text-sm shrink-0">
                       {cliente.nombre.charAt(0)}
                       {cliente.apellido ? cliente.apellido.charAt(0) : ''}
                     </div>
-                    <div>
-                      <h3 className="font-bold text-base text-stone-900">
+                    <div className="min-w-0">
+                      <h3 className="font-display font-bold text-base text-[#1F1B18] truncate">
                         {cliente.nombre} {cliente.apellido}
                       </h3>
-                      <span className="text-[11px] text-stone-400 font-mono-numbers">
+                      <span className="text-[11px] text-[#5C554E] font-mono-numbers">
                         CC: {cliente.documento}
                       </span>
                     </div>
                   </div>
-                  <span className="text-[11px] font-semibold px-2 py-0.5 rounded bg-stone-100 text-stone-700">
+                  <span className="text-[11px] font-semibold px-2.5 py-1 rounded-lg bg-[#F0EAE0] text-[#1F1B18] shrink-0">
                     {clientReservas.length} {clientReservas.length === 1 ? 'reserva' : 'reservas'}
                   </span>
                 </div>
 
-                <div className="space-y-2 text-xs text-stone-600 my-4 py-3 border-y border-stone-100">
+                <div className="space-y-2 text-xs text-[#5C554E] my-4 py-3 border-y border-[#EFE9DF]">
                   <div className="flex items-center gap-2">
-                    <Mail className="w-3.5 h-3.5 text-stone-400 shrink-0" />
+                    <Mail className="w-3.5 h-3.5 text-[#9A4319] shrink-0" />
                     <span className="truncate">{cliente.correo}</span>
                   </div>
                   <div className="flex items-center gap-2">
-                    <Phone className="w-3.5 h-3.5 text-stone-400 shrink-0" />
+                    <Phone className="w-3.5 h-3.5 text-[#9A4319] shrink-0" />
                     <span className="font-mono-numbers">{cliente.telefono}</span>
                   </div>
                   {cliente.direccion && (
                     <div className="flex items-center gap-2">
-                      <MapPin className="w-3.5 h-3.5 text-stone-400 shrink-0" />
+                      <MapPin className="w-3.5 h-3.5 text-[#9A4319] shrink-0" />
                       <span className="truncate">{cliente.direccion}</span>
                     </div>
                   )}
@@ -195,18 +196,18 @@ export const AdminClientsView: React.FC = () => {
 
               <div className="pt-2 flex items-center justify-between text-xs">
                 <div>
-                  <span className="text-[11px] text-stone-400 block">Total consumido:</span>
-                  <span className="font-bold text-amber-900 font-mono-numbers">
+                  <span className="text-[11px] text-[#5C554E] block">Total consumido:</span>
+                  <span className="font-bold text-[#9A4319] font-mono-numbers text-sm">
                     {formatCOP(totalSpent)}
                   </span>
                 </div>
 
                 <button
                   onClick={() => setSelectedClient(cliente)}
-                  className="px-3 py-1.5 rounded-lg border border-stone-200 text-stone-700 hover:bg-stone-50 font-semibold transition-colors flex items-center gap-1"
+                  className="px-3.5 py-2 rounded-xl border border-[#E5DDD2] bg-[#FAF8F4] text-[#1F1B18] hover:bg-[#F0EAE0] font-semibold transition-colors flex items-center gap-1"
                 >
                   <span>Historial</span>
-                  <ChevronRight className="w-3 h-3" />
+                  <ChevronRight className="w-3.5 h-3.5" />
                 </button>
               </div>
             </div>
@@ -217,7 +218,7 @@ export const AdminClientsView: React.FC = () => {
       {/* Client History Modal */}
       {selectedClient && (
         <div
-          className="fixed inset-0 z-50 flex items-start justify-center p-3 sm:p-6 overflow-y-auto bg-stone-950/70 backdrop-blur-xs"
+          className="fixed inset-0 z-50 flex items-start justify-center p-3 sm:p-6 overflow-y-auto bg-[#161412]/75 backdrop-blur-xs"
           onMouseDown={(e) => {
             if (e.target === e.currentTarget) setSelectedClient(null);
           }}
@@ -226,33 +227,33 @@ export const AdminClientsView: React.FC = () => {
           aria-label="Historial de Cliente"
         >
           <div
-            className="bg-white rounded-3xl max-w-xl w-full p-6 sm:p-8 shadow-2xl border border-stone-200 max-h-[85vh] overflow-y-auto space-y-6 relative my-4 sm:my-8"
+            className="bg-white rounded-[28px] max-w-xl w-full p-6 sm:p-8 shadow-2xl border border-[#E5DDD2] max-h-[85vh] overflow-y-auto space-y-6 relative my-4 sm:my-8"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-center justify-between pb-4 border-b border-stone-200">
+            <div className="flex items-center justify-between pb-4 border-b border-[#EFE9DF]">
               <div>
-                <h3 className="text-xl font-display font-bold text-stone-900">
+                <h3 className="text-xl font-display font-bold text-[#1F1B18]">
                   {selectedClient.nombre} {selectedClient.apellido}
                 </h3>
-                <span className="text-xs text-stone-500 font-mono-numbers">
+                <span className="text-xs text-[#5C554E] font-mono-numbers">
                   Documento: {selectedClient.documento} · {selectedClient.correo}
                 </span>
               </div>
               <button
                 onClick={() => setSelectedClient(null)}
-                className="w-8 h-8 rounded-full hover:bg-stone-100 flex items-center justify-center text-stone-400"
+                className="w-8 h-8 rounded-full hover:bg-[#F0EAE0] flex items-center justify-center text-[#5C554E]"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
             <div>
-              <h4 className="text-xs font-bold uppercase tracking-wider text-stone-500 mb-3">
+              <h4 className="text-xs font-bold uppercase tracking-wider text-[#5C554E] mb-3">
                 Historial de Reservas Realizadas
               </h4>
 
               {getClientReservations(selectedClient.correo).length === 0 ? (
-                <div className="p-6 text-center text-xs text-stone-500 bg-stone-50 rounded-xl">
+                <div className="p-6 text-center text-xs text-[#5C554E] bg-[#FAF8F4] border border-[#E5DDD2] rounded-2xl">
                   Este cliente no tiene reservas registradas en el sistema.
                 </div>
               ) : (
@@ -260,22 +261,22 @@ export const AdminClientsView: React.FC = () => {
                   {getClientReservations(selectedClient.correo).map((r) => (
                     <div
                       key={r.id_reserva}
-                      className="p-3.5 rounded-xl border border-stone-200 bg-stone-50/70 text-xs flex items-center justify-between"
+                      className="p-3.5 rounded-2xl border border-[#E5DDD2] bg-[#FAF8F4] text-xs flex items-center justify-between"
                     >
                       <div>
-                        <div className="font-mono-numbers font-bold text-stone-900">
+                        <div className="font-mono-numbers font-bold text-[#1F1B18]">
                           {r.codigo} · Habitación {r.habitacion_numero}
                         </div>
-                        <div className="text-[11px] text-stone-500 font-mono-numbers">
+                        <div className="text-[11px] text-[#5C554E] font-mono-numbers">
                           {formatDateDMY(r.fecha_entrada)} al {formatDateDMY(r.fecha_salida)} ({r.cantidad_noches}n)
                         </div>
                       </div>
 
                       <div className="text-right">
-                        <span className="font-bold text-amber-900 font-mono-numbers block">
+                        <span className="font-bold text-[#9A4319] font-mono-numbers block">
                           {formatCOP(r.total)}
                         </span>
-                        <span className="text-[10px] uppercase font-semibold text-stone-500">
+                        <span className="text-[10px] uppercase font-semibold text-[#5C554E]">
                           {r.estado}
                         </span>
                       </div>
@@ -285,10 +286,10 @@ export const AdminClientsView: React.FC = () => {
               )}
             </div>
 
-            <div className="pt-4 border-t border-stone-200 flex justify-end">
+            <div className="pt-4 border-t border-[#EFE9DF] flex justify-end">
               <button
                 onClick={() => setSelectedClient(null)}
-                className="px-5 py-2 rounded-xl bg-stone-900 text-white text-xs font-semibold"
+                className="px-5 py-2.5 rounded-xl bg-[#161412] hover:bg-[#231F1C] text-[#F5E9D0] text-xs font-semibold transition-colors"
               >
                 Cerrar
               </button>
@@ -300,7 +301,7 @@ export const AdminClientsView: React.FC = () => {
       {/* Modal HU-05: Registrar Nuevo Huésped (Walk-in) */}
       {showModalCrear && (
         <div
-          className="fixed inset-0 z-50 flex items-start justify-center p-3 sm:p-6 overflow-y-auto bg-stone-950/70 backdrop-blur-xs"
+          className="fixed inset-0 z-50 flex items-start justify-center p-3 sm:p-6 overflow-y-auto bg-[#161412]/75 backdrop-blur-xs"
           onMouseDown={(e) => {
             if (e.target === e.currentTarget) setShowModalCrear(false);
           }}
@@ -309,29 +310,29 @@ export const AdminClientsView: React.FC = () => {
           aria-label="Registrar Nuevo Huésped"
         >
           <div
-            className="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-stone-200 space-y-4 relative my-auto sm:my-8"
+            className="bg-white rounded-[28px] max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-[#E5DDD2] space-y-4 relative my-auto sm:my-8"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-center justify-between pb-3 border-b border-stone-200">
-              <div className="flex items-center gap-2">
-                <div className="w-8 h-8 rounded-lg bg-amber-100 text-amber-900 flex items-center justify-center">
+            <div className="flex items-center justify-between pb-3 border-b border-[#EFE9DF]">
+              <div className="flex items-center gap-2.5">
+                <div className="w-9 h-9 rounded-xl bg-[#F5E9D0] text-[#9A4319] ring-1 ring-[#C89B3C]/30 flex items-center justify-center">
                   <UserPlus className="w-4 h-4" />
                 </div>
                 <div>
-                  <h3 className="text-base font-bold text-stone-900">Registrar Nuevo Huésped</h3>
-                  <span className="text-xs text-stone-400">Verificación y alta de ficha de cliente</span>
+                  <h3 className="text-base font-bold text-[#1F1B18]">Registrar Nuevo Huésped</h3>
+                  <span className="text-xs text-[#5C554E]">Verificación y alta de ficha de cliente</span>
                 </div>
               </div>
               <button
                 onClick={() => setShowModalCrear(false)}
-                className="w-7 h-7 rounded-full hover:bg-stone-100 flex items-center justify-center text-stone-400"
+                className="w-8 h-8 rounded-full hover:bg-[#F0EAE0] flex items-center justify-center text-[#5C554E]"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
             {formError && (
-              <div className="p-3 bg-rose-50 border border-rose-200 rounded-xl text-rose-800 text-xs">
+              <div className="p-3 bg-[#FDECEC] border border-[#F3C5C7] rounded-xl text-[#B4232A] text-xs">
                 {formError}
               </div>
             )}
@@ -339,24 +340,24 @@ export const AdminClientsView: React.FC = () => {
             <form onSubmit={handleCrearHuesped} className="space-y-3 text-xs">
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="font-semibold text-stone-700 block mb-1">Primer Nombre *</label>
+                  <label className="font-semibold text-[#1F1B18] block mb-1">Primer Nombre *</label>
                   <input
                     type="text"
                     value={formNombre}
                     onChange={(e) => setFormNombre(e.target.value)}
                     placeholder="ej. Santiago"
-                    className="w-full px-3 py-2 rounded-xl border border-stone-300 outline-none focus:ring-1 focus:ring-amber-700"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#E5DDD2] bg-[#FAF8F4] text-[#1F1B18] outline-none focus:bg-white focus:ring-2 focus:ring-[#9A4319]/25 focus:border-[#9A4319]"
                     required
                   />
                 </div>
                 <div>
-                  <label className="font-semibold text-stone-700 block mb-1">Apellidos *</label>
+                  <label className="font-semibold text-[#1F1B18] block mb-1">Apellidos *</label>
                   <input
                     type="text"
                     value={formApellido}
                     onChange={(e) => setFormApellido(e.target.value)}
                     placeholder="ej. Muñoz"
-                    className="w-full px-3 py-2 rounded-xl border border-stone-300 outline-none focus:ring-1 focus:ring-amber-700"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#E5DDD2] bg-[#FAF8F4] text-[#1F1B18] outline-none focus:bg-white focus:ring-2 focus:ring-[#9A4319]/25 focus:border-[#9A4319]"
                     required
                   />
                 </div>
@@ -364,11 +365,11 @@ export const AdminClientsView: React.FC = () => {
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <div>
-                  <label className="font-semibold text-stone-700 block mb-1">Tipo Doc.</label>
+                  <label className="font-semibold text-[#1F1B18] block mb-1">Tipo Doc.</label>
                   <select
                     value={formTipoDoc}
                     onChange={(e) => setFormTipoDoc(e.target.value as 'CC' | 'CE' | 'PAS' | 'NIT' | 'TI')}
-                    className="w-full px-2 py-2 rounded-xl border border-stone-300 outline-none focus:ring-1 focus:ring-amber-700 bg-white"
+                    className="w-full px-2.5 py-2.5 rounded-xl border border-[#E5DDD2] bg-[#FAF8F4] text-[#1F1B18] outline-none focus:bg-white focus:ring-2 focus:ring-[#9A4319]/25 focus:border-[#9A4319]"
                   >
                     <option value="CC">Cédula (CC)</option>
                     <option value="CE">Cédula Ext. (CE)</option>
@@ -377,13 +378,13 @@ export const AdminClientsView: React.FC = () => {
                   </select>
                 </div>
                 <div className="col-span-2">
-                  <label className="font-semibold text-stone-700 block mb-1">Número de Documento *</label>
+                  <label className="font-semibold text-[#1F1B18] block mb-1">Número de Documento *</label>
                   <input
                     type="text"
                     value={formDoc}
                     onChange={(e) => setFormDoc(e.target.value)}
                     placeholder="ej. 1085294821"
-                    className="w-full px-3 py-2 rounded-xl border border-stone-300 font-mono-numbers outline-none focus:ring-1 focus:ring-amber-700"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#E5DDD2] bg-[#FAF8F4] text-[#1F1B18] font-mono-numbers outline-none focus:bg-white focus:ring-2 focus:ring-[#9A4319]/25 focus:border-[#9A4319]"
                     required
                   />
                 </div>
@@ -391,51 +392,51 @@ export const AdminClientsView: React.FC = () => {
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="font-semibold text-stone-700 block mb-1">Correo Electrónico *</label>
+                  <label className="font-semibold text-[#1F1B18] block mb-1">Correo Electrónico *</label>
                   <input
                     type="email"
                     value={formCorreo}
                     onChange={(e) => setFormCorreo(e.target.value)}
                     placeholder="huesped@ejemplo.com"
-                    className="w-full px-3 py-2 rounded-xl border border-stone-300 outline-none focus:ring-1 focus:ring-amber-700"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#E5DDD2] bg-[#FAF8F4] text-[#1F1B18] outline-none focus:bg-white focus:ring-2 focus:ring-[#9A4319]/25 focus:border-[#9A4319]"
                     required
                   />
                 </div>
                 <div>
-                  <label className="font-semibold text-stone-700 block mb-1">Teléfono Celular *</label>
+                  <label className="font-semibold text-[#1F1B18] block mb-1">Teléfono Celular *</label>
                   <input
                     type="tel"
                     value={formTelefono}
                     onChange={(e) => setFormTelefono(e.target.value)}
                     placeholder="+57 312 000 0000"
-                    className="w-full px-3 py-2 rounded-xl border border-stone-300 font-mono-numbers outline-none focus:ring-1 focus:ring-amber-700"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#E5DDD2] bg-[#FAF8F4] text-[#1F1B18] font-mono-numbers outline-none focus:bg-white focus:ring-2 focus:ring-[#9A4319]/25 focus:border-[#9A4319]"
                     required
                   />
                 </div>
               </div>
 
               <div>
-                <label className="font-semibold text-stone-700 block mb-1">Dirección / Procedencia</label>
+                <label className="font-semibold text-[#1F1B18] block mb-1">Dirección / Procedencia</label>
                 <input
                   type="text"
                   value={formDireccion}
                   onChange={(e) => setFormDireccion(e.target.value)}
                   placeholder="ej. Carrera 7 # 32-16, Bogotá"
-                  className="w-full px-3 py-2 rounded-xl border border-stone-300 outline-none focus:ring-1 focus:ring-amber-700"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#E5DDD2] bg-[#FAF8F4] text-[#1F1B18] outline-none focus:bg-white focus:ring-2 focus:ring-[#9A4319]/25 focus:border-[#9A4319]"
                 />
               </div>
 
-              <div className="pt-3 border-t border-stone-200 flex justify-end gap-2">
+              <div className="pt-3 border-t border-[#EFE9DF] flex justify-end gap-2">
                 <button
                   type="button"
                   onClick={() => setShowModalCrear(false)}
-                  className="px-4 py-2 rounded-xl border border-stone-200 text-stone-700 font-semibold"
+                  className="px-4 py-2 rounded-xl border border-[#E5DDD2] bg-[#FAF8F4] hover:bg-[#F0EAE0] text-[#1F1B18] font-semibold transition-colors"
                 >
                   Cancelar
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2 rounded-xl bg-amber-700 hover:bg-amber-800 text-white font-bold shadow-xs"
+                  className="px-5 py-2 rounded-xl btn-terracotta text-white font-bold"
                 >
                   Registrar Huésped
                 </button>

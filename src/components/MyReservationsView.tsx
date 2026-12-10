@@ -154,22 +154,23 @@ export const MyReservationsView: React.FC<MyReservationsViewProps> = ({ onExplor
   return (
     <div className="py-12 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-8 pb-6 border-b border-stone-200 gap-4">
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-8 pb-6 border-b border-[#E5DDD2] gap-4">
         <div>
-          <div className="text-xs font-semibold uppercase tracking-wider text-amber-800 mb-1">
+          <span className="gold-hairline mb-2.5 block" />
+          <div className="text-xs font-semibold uppercase tracking-wider text-[#9A4319] mb-1">
             Portal del Huésped
           </div>
-          <h1 className="text-3xl font-display font-bold text-stone-900 tracking-tight">
+          <h1 className="text-3xl font-display font-bold text-[#1F1B18] tracking-tight">
             Mis Reservas
           </h1>
-          <p className="text-sm text-stone-600 mt-1">
+          <p className="text-sm text-[#5C554E] mt-1">
             Gestiona tus estadías activas, consulta comprobantes y revisa tu historial en Alborada Hotel Boutique.
           </p>
         </div>
 
         <button
           onClick={onExploreRooms}
-          className="px-4 py-2 rounded-xl bg-amber-700 hover:bg-amber-800 text-white text-xs font-semibold shadow-xs transition-colors self-start sm:self-auto flex items-center gap-1.5"
+          className="px-4 py-2.5 rounded-xl btn-terracotta text-white text-xs font-semibold self-start sm:self-auto flex items-center gap-1.5"
         >
           <span>Nueva Reserva</span>
           <ArrowRight className="w-3.5 h-3.5" />
@@ -178,15 +179,15 @@ export const MyReservationsView: React.FC<MyReservationsViewProps> = ({ onExplor
 
       {/* Success alert */}
       {cancelSuccessMsg && (
-        <div className="mb-6 p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs flex items-center gap-2">
-          <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+        <div className="mb-6 p-4 rounded-2xl bg-[#E7F4ED] border border-[#BBE0CB] text-[#1E6B47] text-xs flex items-center gap-2">
+          <CheckCircle2 className="w-4 h-4 text-[#1E6B47] shrink-0" />
           <span>{cancelSuccessMsg}</span>
         </div>
       )}
 
       {ratingSuccessMsg && (
-        <div className="mb-6 p-4 rounded-2xl bg-amber-50 border border-amber-200 text-amber-900 text-xs flex items-center gap-2">
-          <CheckCircle2 className="w-4 h-4 text-amber-600 shrink-0" />
+        <div className="mb-6 p-4 rounded-2xl bg-[#FEF5E4] border border-[#EED8A8] text-[#9A4319] text-xs flex items-center gap-2">
+          <CheckCircle2 className="w-4 h-4 text-[#C89B3C] shrink-0" />
           <span>{ratingSuccessMsg}</span>
         </div>
       )}
@@ -203,10 +204,10 @@ export const MyReservationsView: React.FC<MyReservationsViewProps> = ({ onExplor
             <button
               key={tab}
               onClick={() => setActiveTab(tab)}
-              className={`px-3.5 py-1.5 rounded-lg text-xs font-medium transition-colors whitespace-nowrap shrink-0 ${
+              className={`px-3.5 py-1.5 rounded-xl text-xs font-medium transition-colors whitespace-nowrap shrink-0 ${
                 activeTab === tab
-                  ? 'bg-stone-900 text-white'
-                  : 'bg-stone-100 text-stone-600 hover:bg-stone-200'
+                  ? 'bg-[#161412] text-[#F5E9D0] shadow-xs'
+                  : 'bg-[#EFE9DF] text-[#5C554E] hover:bg-[#E5DDD2] hover:text-[#1F1B18]'
               }`}
             >
               {tab === 'TODAS' ? 'Todas las reservas' : tab.charAt(0) + tab.slice(1).toLowerCase()} ({count})
@@ -217,19 +218,19 @@ export const MyReservationsView: React.FC<MyReservationsViewProps> = ({ onExplor
 
       {/* Empty State per USER_FLOW §4.2 */}
       {filtered.length === 0 ? (
-        <div className="bg-white rounded-2xl p-12 text-center border border-stone-200 shadow-xs max-w-md mx-auto">
-          <div className="w-12 h-12 rounded-full bg-stone-100 text-stone-400 flex items-center justify-center mx-auto mb-3">
+        <div className="surface-card rounded-3xl p-12 text-center max-w-md mx-auto">
+          <div className="w-12 h-12 rounded-2xl bg-[#F5E9D0] text-[#9A4319] ring-1 ring-[#C89B3C]/30 flex items-center justify-center mx-auto mb-3">
             <Calendar className="w-6 h-6" />
           </div>
-          <h3 className="text-base font-bold text-stone-900 mb-1">
+          <h3 className="text-base font-bold text-[#1F1B18] mb-1">
             {activeTab === 'TODAS' ? 'Aún no tienes reservas.' : `No tienes reservas en estado ${activeTab.toLowerCase()}.`}
           </h3>
-          <p className="text-xs text-stone-500 mb-5 leading-relaxed">
+          <p className="text-xs text-[#5C554E] mb-5 leading-relaxed">
             Explora nuestras 30 suites boutique y asegura tus fechas ideales con cancelación flexible.
           </p>
           <button
             onClick={onExploreRooms}
-            className="px-5 py-2.5 rounded-xl bg-amber-700 hover:bg-amber-800 text-white text-xs font-semibold shadow-xs transition-colors"
+            className="px-5 py-2.5 rounded-xl btn-terracotta text-white text-xs font-semibold"
           >
             Buscar habitaciones
           </button>
@@ -247,41 +248,41 @@ export const MyReservationsView: React.FC<MyReservationsViewProps> = ({ onExplor
                 layout
                 initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
-                className="bg-white rounded-2xl p-5 sm:p-6 border border-stone-200 shadow-xs hover:border-stone-300 transition-all"
+                className="surface-card luxury-card rounded-3xl p-5 sm:p-6"
               >
-                <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4 pb-4 border-b border-stone-100">
+                <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4 pb-4 border-b border-[#EFE9DF]">
                   <div>
                     {/* Header line with Code & Status */}
                     <div className="flex items-center gap-3 mb-1.5 flex-wrap">
-                      <span className="font-mono-numbers text-sm font-bold text-stone-900 bg-stone-100 px-2.5 py-0.5 rounded-md">
+                      <span className="font-mono-numbers text-sm font-bold text-[#1F1B18] bg-[#F0EAE0] px-2.5 py-0.5 rounded-lg">
                         {reserva.codigo}
                       </span>
                       <span
-                        className={`text-[11px] font-semibold px-2.5 py-0.5 rounded-md border ${statusConfig.bg} ${statusConfig.text} ${statusConfig.border}`}
+                        className={`text-[11px] font-semibold px-2.5 py-0.5 rounded-lg border ${statusConfig.bg} ${statusConfig.text} ${statusConfig.border}`}
                       >
                         {statusConfig.label}
                       </span>
-                      <span className="text-xs text-stone-400">
+                      <span className="text-xs text-[#5C554E]">
                         Creada el {getDisplayCreationDate(reserva.fecha_creacion || (reserva as any).fechaCreacion)}
                       </span>
                     </div>
 
-                    <h3 className="text-lg font-bold text-stone-900">
+                    <h3 className="text-lg font-display font-bold text-[#1F1B18]">
                       Habitación {reserva.habitacion_numero || (reserva as any).habitacionNumero || 'Suite'} · {reserva.habitacion_tipo || (reserva as any).habitacionTipo || 'Estándar'}
                     </h3>
                   </div>
 
                   <div className="text-left sm:text-right">
-                    <span className="text-xs text-stone-400 block">Total liquidado</span>
-                    <span className="text-xl font-bold text-amber-900 font-mono-numbers block">
+                    <span className="text-xs text-[#5C554E] block">Total liquidado</span>
+                    <span className="text-xl font-bold text-[#9A4319] font-mono-numbers block">
                       {formatCOP(reserva.total)}
                     </span>
                     {(reserva.saldo !== undefined && reserva.saldo > 0) ? (
-                      <span className="text-[10px] font-semibold text-rose-700 bg-rose-50 px-2 py-0.5 rounded border border-rose-200 inline-block mt-1">
+                      <span className="text-[10px] font-semibold text-[#B4232A] bg-[#FDECEC] px-2 py-0.5 rounded border border-[#F3C5C7] inline-block mt-1">
                         Saldo: {formatCOP(reserva.saldo)}
                       </span>
                     ) : (
-                      <span className="text-[10px] font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200 inline-block mt-1">
+                      <span className="text-[10px] font-semibold text-[#1E6B47] bg-[#E7F4ED] px-2 py-0.5 rounded border border-[#BBE0CB] inline-block mt-1">
                         ✓ 100% Pagada
                       </span>
                     )}
@@ -289,56 +290,56 @@ export const MyReservationsView: React.FC<MyReservationsViewProps> = ({ onExplor
                 </div>
 
                 {/* Details row */}
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 py-4 text-xs text-stone-600">
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 py-4 text-xs text-[#5C554E]">
                   <div>
-                    <span className="text-stone-400 block">Entrada:</span>
-                    <span className="font-semibold text-stone-900 font-mono-numbers">
+                    <span className="text-[#5C554E] block">Entrada:</span>
+                    <span className="font-semibold text-[#1F1B18] font-mono-numbers">
                       {formatDateDMY(reserva.fecha_entrada)}
                     </span>
-                    <span className="text-[11px] text-stone-400 block">Desde las 3:00 PM</span>
+                    <span className="text-[11px] text-[#5C554E] block">Desde las 3:00 PM</span>
                   </div>
 
                   <div>
-                    <span className="text-stone-400 block">Salida:</span>
-                    <span className="font-semibold text-stone-900 font-mono-numbers">
+                    <span className="text-[#5C554E] block">Salida:</span>
+                    <span className="font-semibold text-[#1F1B18] font-mono-numbers">
                       {formatDateDMY(reserva.fecha_salida)}
                     </span>
-                    <span className="text-[11px] text-stone-400 block">Hasta las 12:00 PM</span>
+                    <span className="text-[11px] text-[#5C554E] block">Hasta las 12:00 PM</span>
                   </div>
 
                   <div>
-                    <span className="text-stone-400 block">Duración:</span>
-                    <span className="font-semibold text-stone-900">
+                    <span className="text-[#5C554E] block">Duración:</span>
+                    <span className="font-semibold text-[#1F1B18]">
                       {reserva.cantidad_noches} {reserva.cantidad_noches === 1 ? 'noche' : 'noches'}
                     </span>
                   </div>
 
                   <div>
-                    <span className="text-stone-400 block">Huéspedes:</span>
-                    <span className="font-semibold text-stone-900">
+                    <span className="text-[#5C554E] block">Huéspedes:</span>
+                    <span className="font-semibold text-[#1F1B18]">
                       {reserva.cantidad_huespedes} personas
                     </span>
                   </div>
                 </div>
 
                 {/* Footer and cancel action */}
-                <div className="pt-3 border-t border-stone-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
-                  <div className="flex items-center gap-2">
+                <div className="pt-3 border-t border-[#EFE9DF] flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
+                  <div className="flex flex-wrap items-center gap-2">
                     <button
                       onClick={() => generarComprobantePDF(reserva)}
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-stone-200 hover:bg-stone-50 text-stone-700 text-xs font-semibold transition-colors"
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-[#E5DDD2] bg-[#FAF8F4] hover:bg-[#F0EAE0] text-[#1F1B18] text-xs font-semibold transition-colors"
                       title="Descargar comprobante en formato PDF"
                     >
-                      <Download className="w-3.5 h-3.5 text-amber-700" />
+                      <Download className="w-3.5 h-3.5 text-[#9A4319]" />
                       <span>Comprobante PDF</span>
                     </button>
 
                     <button
                       onClick={() => setSelectedReservaForEmail(reserva)}
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-stone-200 hover:bg-stone-50 text-stone-700 text-xs font-semibold transition-colors"
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-[#E5DDD2] bg-[#FAF8F4] hover:bg-[#F0EAE0] text-[#1F1B18] text-xs font-semibold transition-colors"
                       title="Ver vista previa del correo de confirmación"
                     >
-                      <Mail className="w-3.5 h-3.5 text-amber-700" />
+                      <Mail className="w-3.5 h-3.5 text-[#9A4319]" />
                       <span>Ver Correo</span>
                     </button>
 
@@ -346,7 +347,7 @@ export const MyReservationsView: React.FC<MyReservationsViewProps> = ({ onExplor
                     {(reserva.saldo !== undefined ? reserva.saldo > 0 : reserva.total > 0) && reserva.estado !== 'CANCELADA' && (
                       <button
                         onClick={() => setSelectedReservaForPayment(reserva)}
-                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-semibold transition-colors shadow-xs"
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#1E6B47] hover:bg-[#175437] text-white text-xs font-semibold transition-colors shadow-xs"
                         title="Pagar saldo pendiente con pasarela en línea"
                       >
                         <CreditCard className="w-3.5 h-3.5" />
@@ -356,14 +357,14 @@ export const MyReservationsView: React.FC<MyReservationsViewProps> = ({ onExplor
 
                     {/* Calificar estancia */}
                     {reserva.calificacion ? (
-                      <div className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-amber-50 border border-amber-200 text-amber-900 text-xs font-semibold">
-                        <Star className="w-3.5 h-3.5 fill-amber-500 text-amber-500" />
+                      <div className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-[#FEF5E4] border border-[#EED8A8] text-[#9A4319] text-xs font-semibold">
+                        <Star className="w-3.5 h-3.5 fill-[#C89B3C] text-[#C89B3C]" />
                         <span>Calificada: {reserva.calificacion}/5</span>
                       </div>
                     ) : reserva.estado === 'FINALIZADA' ? (
                       <button
                         onClick={() => handleOpenRating(reserva)}
-                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-amber-700 hover:bg-amber-800 text-white text-xs font-semibold transition-colors shadow-xs"
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl btn-terracotta text-white text-xs font-semibold"
                       >
                         <Star className="w-3.5 h-3.5" />
                         <span>Calificar Estancia</span>
@@ -380,13 +381,13 @@ export const MyReservationsView: React.FC<MyReservationsViewProps> = ({ onExplor
                             setCancelError(null);
                             setSelectedReservaForCancel(reserva);
                           }}
-                          className="px-3.5 py-1.5 rounded-lg border border-rose-200 text-rose-700 hover:bg-rose-50 font-semibold transition-colors text-xs"
+                          className="px-3.5 py-1.5 rounded-xl border border-[#F3C5C7] bg-[#FDECEC]/60 text-[#B4232A] hover:bg-[#FDECEC] font-semibold transition-colors text-xs"
                         >
                           Cancelar Reserva
                         </button>
                       ) : (
-                        <div className="flex items-center gap-1.5 text-stone-400 bg-stone-50 px-3 py-1.5 rounded-lg border border-stone-200 text-[11px]">
-                          <Clock className="w-3.5 h-3.5 text-stone-400 shrink-0" />
+                        <div className="flex items-center gap-1.5 text-[#5C554E] bg-[#F7F4EE] px-3 py-1.5 rounded-xl border border-[#E5DDD2] text-[11px]">
+                          <Clock className="w-3.5 h-3.5 text-[#5C554E] shrink-0" />
                           <span>No cancelable (&lt; 48h)</span>
                         </div>
                       )}

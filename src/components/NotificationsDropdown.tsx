@@ -94,13 +94,13 @@ export const NotificationsDropdown: React.FC = () => {
       {/* Bell Trigger Button */}
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className="relative w-8 h-8 sm:w-9 sm:h-9 rounded-lg border border-stone-200 bg-white hover:bg-stone-50 flex items-center justify-center text-stone-700 transition-colors"
+        className="relative w-8 h-8 sm:w-9 sm:h-9 rounded-xl border border-[#E5DDD2] bg-white hover:bg-[#FAF8F4] flex items-center justify-center text-[#1F1B18] transition-colors"
         title="Notificaciones automáticas"
         aria-label="Abrir centro de notificaciones"
       >
-        <Bell className="w-4 h-4 text-stone-600" />
+        <Bell className="w-4 h-4 text-[#5C554E]" />
         {unreadCount > 0 && (
-          <span className="absolute -top-1 -right-1 w-4 h-4 bg-amber-700 text-white text-[10px] font-mono-numbers font-bold rounded-full flex items-center justify-center shadow-xs">
+          <span className="absolute -top-1 -right-1 w-4 h-4 bg-[#9A4319] text-white text-[10px] font-mono-numbers font-bold rounded-full flex items-center justify-center shadow-xs">
             {unreadCount > 9 ? '9+' : unreadCount}
           </span>
         )}
@@ -114,15 +114,15 @@ export const NotificationsDropdown: React.FC = () => {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 10, scale: 0.98 }}
             transition={{ duration: 0.15 }}
-            className="fixed sm:absolute left-3 right-3 sm:left-auto sm:right-0 top-16 sm:top-auto sm:mt-2 sm:w-96 bg-white rounded-2xl shadow-2xl border border-stone-200 z-50 overflow-hidden"
+            className="fixed sm:absolute left-3 right-3 sm:left-auto sm:right-0 top-16 sm:top-auto sm:mt-2 sm:w-96 bg-white rounded-3xl shadow-2xl border border-[#E5DDD2] z-50 overflow-hidden"
           >
             {/* Header */}
-            <div className="p-4 bg-stone-50 border-b border-stone-200 flex items-center justify-between">
+            <div className="p-4 bg-[#FAF8F4] border-b border-[#EFE9DF] flex items-center justify-between">
               <div>
-                <h4 className="font-display font-bold text-sm text-stone-900">
+                <h4 className="font-display font-bold text-sm text-[#1F1B18]">
                   Notificaciones del Sistema
                 </h4>
-                <span className="text-[11px] text-stone-500">
+                <span className="text-[11px] text-[#5C554E]">
                   {unreadCount} sin leer
                 </span>
               </div>
@@ -130,7 +130,7 @@ export const NotificationsDropdown: React.FC = () => {
               {unreadCount > 0 && (
                 <button
                   onClick={marcarTodasNotificacionesLeidas}
-                  className="text-[11px] font-semibold text-amber-800 hover:text-amber-900 flex items-center gap-1"
+                  className="text-[11px] font-semibold text-[#9A4319] hover:text-[#7D3411] flex items-center gap-1 transition-colors"
                 >
                   <Check className="w-3.5 h-3.5" />
                   <span>Marcar leídas</span>
@@ -139,19 +139,19 @@ export const NotificationsDropdown: React.FC = () => {
             </div>
 
             {/* Filter Toggle */}
-            <div className="flex border-b border-stone-100 text-xs font-medium text-stone-600 px-3 py-1.5 bg-stone-50/50">
+            <div className="flex gap-1 border-b border-[#EFE9DF] text-xs font-medium text-[#5C554E] px-3 py-2 bg-[#F0EAE0]/60">
               <button
                 onClick={() => setFilterUnread(false)}
-                className={`px-3 py-1 rounded-md transition-colors ${
-                  !filterUnread ? 'bg-white text-stone-900 shadow-2xs font-semibold' : 'hover:text-stone-900'
+                className={`px-3 py-1 rounded-lg transition-colors ${
+                  !filterUnread ? 'bg-white text-[#1F1B18] shadow-2xs font-semibold' : 'hover:text-[#1F1B18]'
                 }`}
               >
                 Todas ({relevantNotifs.length})
               </button>
               <button
                 onClick={() => setFilterUnread(true)}
-                className={`px-3 py-1 rounded-md transition-colors ${
-                  filterUnread ? 'bg-white text-stone-900 shadow-2xs font-semibold' : 'hover:text-stone-900'
+                className={`px-3 py-1 rounded-lg transition-colors ${
+                  filterUnread ? 'bg-white text-[#1F1B18] shadow-2xs font-semibold' : 'hover:text-[#1F1B18]'
                 }`}
               >
                 No leídas ({unreadCount})
@@ -159,9 +159,9 @@ export const NotificationsDropdown: React.FC = () => {
             </div>
 
             {/* List */}
-            <div className="max-h-80 overflow-y-auto divide-y divide-stone-100 text-xs">
+            <div className="max-h-80 overflow-y-auto divide-y divide-[#EFE9DF] text-xs">
               {displayedNotifs.length === 0 ? (
-                <div className="p-6 text-center text-stone-400">
+                <div className="p-6 text-center text-[#5C554E]">
                   <Bell className="w-6 h-6 mx-auto mb-2 opacity-40" />
                   <p>No tienes notificaciones pendientes.</p>
                 </div>
@@ -170,29 +170,29 @@ export const NotificationsDropdown: React.FC = () => {
                   <div
                     key={notif.id_notificacion}
                     onClick={() => handleNotifClick(notif)}
-                    className={`p-3.5 hover:bg-stone-50 transition-colors cursor-pointer flex items-start gap-3 ${
-                      !notif.leida ? 'bg-amber-50/30' : ''
+                    className={`p-3.5 hover:bg-[#FAF8F4] transition-colors cursor-pointer flex items-start gap-3 ${
+                      !notif.leida ? 'bg-[#FEF5E4]/50' : ''
                     }`}
                   >
-                    <div className="p-2 rounded-xl bg-white border border-stone-200 shrink-0 mt-0.5">
+                    <div className="p-2 rounded-xl bg-white border border-[#E5DDD2] shrink-0 mt-0.5">
                       {getNotifIcon(notif.tipo)}
                     </div>
                     <div className="flex-1 min-w-0">
                       <div className="flex items-center justify-between gap-1 mb-0.5">
-                        <span className="font-bold text-stone-900 truncate">
+                        <span className="font-bold text-[#1F1B18] truncate">
                           {notif.titulo}
                         </span>
                         {!notif.leida && (
-                          <span className="w-2 h-2 rounded-full bg-amber-600 shrink-0" />
+                          <span className="w-2 h-2 rounded-full bg-[#9A4319] shrink-0" />
                         )}
                       </div>
-                      <p className="text-stone-600 text-[11px] leading-relaxed line-clamp-2">
+                      <p className="text-[#5C554E] text-[11px] leading-relaxed line-clamp-2">
                         {notif.mensaje}
                       </p>
-                      <div className="flex items-center justify-between mt-1 text-[10px] text-stone-400">
+                      <div className="flex items-center justify-between mt-1 text-[10px] text-[#5C554E]">
                         <span className="font-mono-numbers">{notif.fecha}</span>
                         {notif.enlace_vista && (
-                          <span className="text-amber-800 font-semibold flex items-center gap-0.5">
+                          <span className="text-[#9A4319] font-semibold flex items-center gap-0.5">
                             <span>Ver</span>
                             <ArrowRight className="w-3 h-3" />
                           </span>

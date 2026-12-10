@@ -42,51 +42,51 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenAuth, onOpenSearch }) => {
     : 0;
 
   return (
-    <header className="sticky top-0 z-40 bg-[#FAF8F5]/95 backdrop-blur-md border-b border-stone-200/80 transition-colors w-full max-w-full overflow-x-clip">
+    <header className="sticky top-0 z-40 bg-[#F7F4EE]/92 backdrop-blur-xl border-b border-[#E5DDD2] shadow-[0_1px_12px_rgba(22,20,18,0.04)] transition-colors w-full max-w-full overflow-x-clip">
       <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16 sm:h-20 gap-2 xl:gap-4">
           {/* Zone 1: Brand Wordmark (1 element, single line) */}
           <button
             onClick={() => setActiveView(currentRole === 'ADMINISTRADOR' ? 'admin-dashboard' : currentRole === 'RECEPCIONISTA' ? 'admin-reservas' : 'inicio')}
-            className="flex items-center gap-2 text-left group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-600 rounded-lg shrink-0"
+            className="flex items-center gap-2.5 text-left group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9A4319] rounded-xl shrink-0"
           >
-            <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-amber-700 text-amber-50 flex items-center justify-center shadow-sm group-hover:bg-amber-800 transition-colors">
-              <Sparkles className="w-4 h-4 sm:w-5 sm:h-5 text-amber-200" />
+            <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-gradient-to-br from-[#9A4319] to-[#7D3411] text-[#F5E9D0] ring-1 ring-[#C89B3C]/35 flex items-center justify-center shadow-sm group-hover:brightness-105 transition-[filter]">
+              <Sparkles className="w-4 h-4 sm:w-5 sm:h-5 text-[#E5C16C]" />
             </div>
             <div className="flex flex-col">
-              <span className="font-display text-lg sm:text-xl font-bold tracking-tight text-stone-900 leading-tight">
+              <span className="font-display text-lg sm:text-xl font-bold tracking-tight text-[#1F1B18] leading-tight">
                 Alborada
               </span>
-              <span className="text-[10px] sm:text-[11px] font-medium tracking-widest uppercase text-amber-800/80">
+              <span className="text-[10px] sm:text-[11px] font-medium tracking-widest uppercase text-[#9A4319]">
                 Hotel Boutique
               </span>
             </div>
           </button>
 
           {/* Zone 2: Navigation Links (Strict RBAC-filtered) */}
-          <nav className="hidden lg:flex items-center gap-1.5 xl:gap-3 2xl:gap-5 text-xs xl:text-[13px] 2xl:text-sm font-medium text-stone-600">
+          <nav className="hidden lg:flex items-center gap-1.5 xl:gap-3 2xl:gap-5 text-xs xl:text-[13px] 2xl:text-sm font-medium text-[#5C554E]">
             {currentRole === 'CLIENTE' ? (
               <>
                 <button
                   onClick={() => setActiveView('inicio')}
-                  className={`hover:text-amber-800 transition-colors whitespace-nowrap shrink-0 py-1 border-b-2 ${
-                    activeView === 'inicio' ? 'border-amber-700 text-stone-900 font-semibold' : 'border-transparent'
+                  className={`hover:text-[#9A4319] transition-colors whitespace-nowrap shrink-0 py-1 border-b-2 ${
+                    activeView === 'inicio' ? 'border-[#9A4319] text-[#1F1B18] font-semibold' : 'border-transparent'
                   }`}
                 >
                   Inicio
                 </button>
                 <button
                   onClick={() => setActiveView('habitaciones')}
-                  className={`hover:text-amber-800 transition-colors whitespace-nowrap shrink-0 py-1 border-b-2 ${
-                    activeView === 'habitaciones' ? 'border-amber-700 text-stone-900 font-semibold' : 'border-transparent'
+                  className={`hover:text-[#9A4319] transition-colors whitespace-nowrap shrink-0 py-1 border-b-2 ${
+                    activeView === 'habitaciones' ? 'border-[#9A4319] text-[#1F1B18] font-semibold' : 'border-transparent'
                   }`}
                 >
                   Habitaciones
                 </button>
                 <button
                   onClick={() => setActiveView('disponibilidad')}
-                  className={`hover:text-amber-800 transition-colors whitespace-nowrap shrink-0 py-1 border-b-2 ${
-                    activeView === 'disponibilidad' ? 'border-amber-700 text-stone-900 font-semibold' : 'border-transparent'
+                  className={`hover:text-[#9A4319] transition-colors whitespace-nowrap shrink-0 py-1 border-b-2 ${
+                    activeView === 'disponibilidad' ? 'border-[#9A4319] text-[#1F1B18] font-semibold' : 'border-transparent'
                   }`}
                 >
                   Consultar Disponibilidad
@@ -94,13 +94,13 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenAuth, onOpenSearch }) => {
                 {isAuthenticated && (
                   <button
                     onClick={() => setActiveView('mis-reservas')}
-                    className={`flex items-center gap-1.5 hover:text-amber-800 transition-colors whitespace-nowrap shrink-0 py-1 border-b-2 ${
-                      activeView === 'mis-reservas' ? 'border-amber-700 text-stone-900 font-semibold' : 'border-transparent'
+                    className={`flex items-center gap-1.5 hover:text-[#9A4319] transition-colors whitespace-nowrap shrink-0 py-1 border-b-2 ${
+                      activeView === 'mis-reservas' ? 'border-[#9A4319] text-[#1F1B18] font-semibold' : 'border-transparent'
                     }`}
                   >
                     <span>Mis Reservas</span>
                     {clientActiveCount > 0 && (
-                      <span className="w-5 h-5 text-[11px] font-bold bg-amber-100 text-amber-900 rounded-full flex items-center justify-center font-mono-numbers">
+                      <span className="w-5 h-5 text-[11px] font-bold bg-[#F5E9D0] text-[#7D3411] ring-1 ring-[#C89B3C]/30 rounded-full flex items-center justify-center font-mono-numbers">
                         {clientActiveCount}
                       </span>
                     )}
@@ -111,32 +111,32 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenAuth, onOpenSearch }) => {
               <>
                 <button
                   onClick={() => setActiveView('admin-reservas')}
-                  className={`hover:text-amber-800 transition-colors whitespace-nowrap shrink-0 py-1 border-b-2 ${
-                    activeView === 'admin-reservas' ? 'border-amber-700 text-stone-900 font-semibold' : 'border-transparent'
+                  className={`hover:text-[#9A4319] transition-colors whitespace-nowrap shrink-0 py-1 border-b-2 ${
+                    activeView === 'admin-reservas' ? 'border-[#9A4319] text-[#1F1B18] font-semibold' : 'border-transparent'
                   }`}
                 >
                   Front-Desk (Reservas)
                 </button>
                 <button
                   onClick={() => setActiveView('admin-calendario')}
-                  className={`hover:text-amber-800 transition-colors whitespace-nowrap shrink-0 py-1 border-b-2 ${
-                    activeView === 'admin-calendario' ? 'border-amber-700 text-stone-900 font-semibold' : 'border-transparent'
+                  className={`hover:text-[#9A4319] transition-colors whitespace-nowrap shrink-0 py-1 border-b-2 ${
+                    activeView === 'admin-calendario' ? 'border-[#9A4319] text-[#1F1B18] font-semibold' : 'border-transparent'
                   }`}
                 >
                   Calendario
                 </button>
                 <button
                   onClick={() => setActiveView('admin-clientes')}
-                  className={`hover:text-amber-800 transition-colors whitespace-nowrap shrink-0 py-1 border-b-2 ${
-                    activeView === 'admin-clientes' ? 'border-amber-700 text-stone-900 font-semibold' : 'border-transparent'
+                  className={`hover:text-[#9A4319] transition-colors whitespace-nowrap shrink-0 py-1 border-b-2 ${
+                    activeView === 'admin-clientes' ? 'border-[#9A4319] text-[#1F1B18] font-semibold' : 'border-transparent'
                   }`}
                 >
                   Huéspedes
                 </button>
                 <button
                   onClick={() => setActiveView('disponibilidad')}
-                  className={`hover:text-amber-800 transition-colors whitespace-nowrap shrink-0 py-1 border-b-2 ${
-                    activeView === 'disponibilidad' ? 'border-amber-700 text-stone-900 font-semibold' : 'border-transparent'
+                  className={`hover:text-[#9A4319] transition-colors whitespace-nowrap shrink-0 py-1 border-b-2 ${
+                    activeView === 'disponibilidad' ? 'border-[#9A4319] text-[#1F1B18] font-semibold' : 'border-transparent'
                   }`}
                 >
                   Disponibilidad
@@ -146,48 +146,48 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenAuth, onOpenSearch }) => {
               <>
                 <button
                   onClick={() => setActiveView('admin-dashboard')}
-                  className={`hover:text-amber-800 transition-colors whitespace-nowrap shrink-0 py-1 border-b-2 ${
-                    activeView === 'admin-dashboard' ? 'border-amber-700 text-stone-900 font-semibold' : 'border-transparent'
+                  className={`hover:text-[#9A4319] transition-colors whitespace-nowrap shrink-0 py-1 border-b-2 ${
+                    activeView === 'admin-dashboard' ? 'border-[#9A4319] text-[#1F1B18] font-semibold' : 'border-transparent'
                   }`}
                 >
                   Dashboard
                 </button>
                 <button
                   onClick={() => setActiveView('admin-habitaciones')}
-                  className={`hover:text-amber-800 transition-colors whitespace-nowrap shrink-0 py-1 border-b-2 ${
-                    activeView === 'admin-habitaciones' ? 'border-amber-700 text-stone-900 font-semibold' : 'border-transparent'
+                  className={`hover:text-[#9A4319] transition-colors whitespace-nowrap shrink-0 py-1 border-b-2 ${
+                    activeView === 'admin-habitaciones' ? 'border-[#9A4319] text-[#1F1B18] font-semibold' : 'border-transparent'
                   }`}
                 >
                   <span className="hidden 2xl:inline">Gestión </span>Habitaciones
                 </button>
                 <button
                   onClick={() => setActiveView('admin-reservas')}
-                  className={`hover:text-amber-800 transition-colors whitespace-nowrap shrink-0 py-1 border-b-2 ${
-                    activeView === 'admin-reservas' ? 'border-amber-700 text-stone-900 font-semibold' : 'border-transparent'
+                  className={`hover:text-[#9A4319] transition-colors whitespace-nowrap shrink-0 py-1 border-b-2 ${
+                    activeView === 'admin-reservas' ? 'border-[#9A4319] text-[#1F1B18] font-semibold' : 'border-transparent'
                   }`}
                 >
                   Reservas<span className="hidden 2xl:inline"> del Hotel</span>
                 </button>
                 <button
                   onClick={() => setActiveView('admin-calendario')}
-                  className={`hover:text-amber-800 transition-colors whitespace-nowrap shrink-0 py-1 border-b-2 ${
-                    activeView === 'admin-calendario' ? 'border-amber-700 text-stone-900 font-semibold' : 'border-transparent'
+                  className={`hover:text-[#9A4319] transition-colors whitespace-nowrap shrink-0 py-1 border-b-2 ${
+                    activeView === 'admin-calendario' ? 'border-[#9A4319] text-[#1F1B18] font-semibold' : 'border-transparent'
                   }`}
                 >
                   Calendario
                 </button>
                 <button
                   onClick={() => setActiveView('admin-clientes')}
-                  className={`hover:text-amber-800 transition-colors whitespace-nowrap shrink-0 py-1 border-b-2 ${
-                    activeView === 'admin-clientes' ? 'border-amber-700 text-stone-900 font-semibold' : 'border-transparent'
+                  className={`hover:text-[#9A4319] transition-colors whitespace-nowrap shrink-0 py-1 border-b-2 ${
+                    activeView === 'admin-clientes' ? 'border-[#9A4319] text-[#1F1B18] font-semibold' : 'border-transparent'
                   }`}
                 >
                   <span className="hidden 2xl:inline">Directorio </span>Clientes
                 </button>
                 <button
                   onClick={() => setActiveView('admin-reportes')}
-                  className={`hover:text-amber-800 transition-colors whitespace-nowrap shrink-0 py-1 border-b-2 ${
-                    activeView === 'admin-reportes' ? 'border-amber-700 text-stone-900 font-semibold' : 'border-transparent'
+                  className={`hover:text-[#9A4319] transition-colors whitespace-nowrap shrink-0 py-1 border-b-2 ${
+                    activeView === 'admin-reportes' ? 'border-[#9A4319] text-[#1F1B18] font-semibold' : 'border-transparent'
                   }`}
                 >
                   Reportes<span className="hidden 2xl:inline"> & Ocupación</span>
@@ -199,13 +199,13 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenAuth, onOpenSearch }) => {
           {/* Zone 3: 1 Primary Action + Quick Role Switcher for Evaluation */}
           <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
             {/* Quick Role Simulator Toggle */}
-            <div className="hidden sm:flex items-center p-0.5 sm:p-1 bg-stone-200/70 rounded-xl text-[11px] sm:text-xs font-medium">
+            <div className="hidden sm:flex items-center p-0.5 sm:p-1 bg-[#EFE9DF] border border-[#E5DDD2] rounded-xl text-[11px] sm:text-xs font-medium">
               <button
                 onClick={() => switchRole('CLIENTE')}
-                className={`px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-lg transition-all flex items-center gap-1 sm:gap-1.5 whitespace-nowrap ${
+                className={`px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-lg transition-colors flex items-center gap-1 sm:gap-1.5 whitespace-nowrap ${
                   currentRole === 'CLIENTE'
-                    ? 'bg-white text-stone-900 shadow-xs font-semibold'
-                    : 'text-stone-600 hover:text-stone-900'
+                    ? 'bg-white text-[#1F1B18] shadow-xs font-semibold'
+                    : 'text-[#5C554E] hover:text-[#1F1B18]'
                 }`}
               >
                 <User className="w-3.5 h-3.5" />
@@ -213,10 +213,10 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenAuth, onOpenSearch }) => {
               </button>
               <button
                 onClick={() => switchRole('ADMINISTRADOR')}
-                className={`px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-lg transition-all flex items-center gap-1 sm:gap-1.5 whitespace-nowrap ${
+                className={`px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-lg transition-colors flex items-center gap-1 sm:gap-1.5 whitespace-nowrap ${
                   currentRole === 'ADMINISTRADOR'
-                    ? 'bg-stone-900 text-amber-300 shadow-xs font-semibold'
-                    : 'text-stone-600 hover:text-stone-900'
+                    ? 'bg-[#161412] text-[#F5E9D0] shadow-xs font-semibold'
+                    : 'text-[#5C554E] hover:text-[#1F1B18]'
                 }`}
               >
                 <ShieldCheck className="w-3.5 h-3.5" />
@@ -228,14 +228,14 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenAuth, onOpenSearch }) => {
             {currentRole === 'CLIENTE' ? (
               <button
                 onClick={() => setActiveView('disponibilidad')}
-                className="hidden sm:inline-flex px-3.5 py-1.5 sm:px-4 sm:py-2 text-xs font-semibold tracking-wide text-white bg-amber-700 hover:bg-amber-800 active:scale-98 rounded-lg shadow-xs transition-all whitespace-nowrap shrink-0"
+                className="hidden sm:inline-flex px-4 py-2 text-xs font-semibold tracking-wide text-white btn-terracotta rounded-xl whitespace-nowrap shrink-0"
               >
                 Reservar Ahora
               </button>
             ) : (
               <button
                 onClick={() => setActiveView('admin-reservas')}
-                className="hidden sm:inline-flex px-3.5 py-1.5 sm:px-4 sm:py-2 text-xs font-semibold tracking-wide text-white bg-stone-900 hover:bg-stone-800 active:scale-98 rounded-lg shadow-xs transition-all whitespace-nowrap shrink-0"
+                className="hidden sm:inline-flex px-4 py-2 text-xs font-semibold tracking-wide text-[#F5E9D0] bg-[#161412] hover:bg-[#231F1C] border border-[#C89B3C]/30 active:scale-98 rounded-xl shadow-xs transition-colors whitespace-nowrap shrink-0"
               >
                 Nueva Reserva
               </button>
@@ -248,9 +248,9 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenAuth, onOpenSearch }) => {
             <button
               onClick={onOpenAuth}
               title={isAuthenticated ? `Sesión activa: ${currentUser.nombre} (${currentRole})` : 'Iniciar sesión'}
-              className="px-2.5 py-1.5 sm:px-3 sm:py-1.5 rounded-lg border border-stone-200 bg-white hover:bg-stone-50 flex items-center gap-1.5 text-xs text-stone-700 transition-colors shrink-0 shadow-2xs"
+              className="px-2.5 py-1.5 sm:px-3 sm:py-1.5 rounded-xl border border-[#E5DDD2] bg-white hover:bg-[#FAF8F4] flex items-center gap-1.5 text-xs text-[#1F1B18] transition-colors shrink-0 shadow-2xs"
             >
-              <User className="w-3.5 h-3.5 text-stone-500" />
+              <User className="w-3.5 h-3.5 text-[#5C554E]" />
               <span className="hidden md:inline font-medium text-[11px] max-w-[100px] truncate">
                 {isAuthenticated ? currentUser.nombre.split(' ')[0] : 'Ingresar'}
               </span>
@@ -259,7 +259,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenAuth, onOpenSearch }) => {
             {/* Mobile menu trigger */}
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="lg:hidden p-2 rounded-lg text-stone-600 hover:bg-stone-200/50"
+              className="lg:hidden p-2 rounded-xl text-[#5C554E] hover:bg-[#EFE9DF]/70 transition-colors"
               aria-label="Abrir menú"
             >
               {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
@@ -270,17 +270,17 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenAuth, onOpenSearch }) => {
 
       {/* Mobile drawer */}
       {mobileMenuOpen && (
-        <div className="lg:hidden border-t border-stone-200 bg-[#FAF8F5] px-4 pt-3 pb-6 space-y-3">
-          <div className="flex items-center justify-between py-2 border-b border-stone-200">
-            <span className="text-xs text-stone-500">Rol activo:</span>
+        <div className="lg:hidden border-t border-[#E5DDD2] bg-[#F7F4EE] px-4 pt-3 pb-6 space-y-3">
+          <div className="flex items-center justify-between py-2 border-b border-[#E5DDD2]">
+            <span className="text-xs text-[#5C554E]">Rol activo:</span>
             <div className="flex gap-2">
               <button
                 onClick={() => {
                   switchRole('CLIENTE');
                   setMobileMenuOpen(false);
                 }}
-                className={`text-xs px-2.5 py-1 rounded ${
-                  currentRole === 'CLIENTE' ? 'bg-amber-700 text-white font-medium' : 'bg-stone-200 text-stone-700'
+                className={`text-xs px-2.5 py-1 rounded-lg transition-colors ${
+                  currentRole === 'CLIENTE' ? 'bg-[#9A4319] text-white font-medium' : 'bg-[#EFE9DF] text-[#5C554E]'
                 }`}
               >
                 Huésped
@@ -290,8 +290,8 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenAuth, onOpenSearch }) => {
                   switchRole('RECEPCIONISTA');
                   setMobileMenuOpen(false);
                 }}
-                className={`text-xs px-2.5 py-1 rounded ${
-                  currentRole === 'RECEPCIONISTA' ? 'bg-blue-700 text-white font-medium' : 'bg-stone-200 text-stone-700'
+                className={`text-xs px-2.5 py-1 rounded-lg transition-colors ${
+                  currentRole === 'RECEPCIONISTA' ? 'bg-[#9A4319] text-white font-medium' : 'bg-[#EFE9DF] text-[#5C554E]'
                 }`}
               >
                 Recepción
@@ -301,8 +301,8 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenAuth, onOpenSearch }) => {
                   switchRole('ADMINISTRADOR');
                   setMobileMenuOpen(false);
                 }}
-                className={`text-xs px-2.5 py-1 rounded ${
-                  currentRole === 'ADMINISTRADOR' ? 'bg-stone-900 text-amber-300 font-medium' : 'bg-stone-200 text-stone-700'
+                className={`text-xs px-2.5 py-1 rounded-lg transition-colors ${
+                  currentRole === 'ADMINISTRADOR' ? 'bg-[#161412] text-[#F5E9D0] font-medium' : 'bg-[#EFE9DF] text-[#5C554E]'
                 }`}
               >
                 Admin
@@ -310,7 +310,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenAuth, onOpenSearch }) => {
             </div>
           </div>
 
-          <div className="flex flex-col space-y-2 text-sm font-medium text-stone-700">
+          <div className="flex flex-col space-y-2 text-sm font-medium text-[#1F1B18]">
             {currentRole === 'CLIENTE' ? (
               <>
                 <button
@@ -318,7 +318,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenAuth, onOpenSearch }) => {
                     setActiveView('inicio');
                     setMobileMenuOpen(false);
                   }}
-                  className="text-left py-2 hover:text-amber-800"
+                  className="text-left py-2 hover:text-[#9A4319] transition-colors"
                 >
                   Inicio
                 </button>
@@ -327,7 +327,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenAuth, onOpenSearch }) => {
                     setActiveView('habitaciones');
                     setMobileMenuOpen(false);
                   }}
-                  className="text-left py-2 hover:text-amber-800"
+                  className="text-left py-2 hover:text-[#9A4319] transition-colors"
                 >
                   Habitaciones
                 </button>
@@ -336,7 +336,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenAuth, onOpenSearch }) => {
                     setActiveView('disponibilidad');
                     setMobileMenuOpen(false);
                   }}
-                  className="text-left py-2 hover:text-amber-800"
+                  className="text-left py-2 hover:text-[#9A4319] transition-colors"
                 >
                   Consultar Disponibilidad
                 </button>
@@ -346,11 +346,11 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenAuth, onOpenSearch }) => {
                       setActiveView('mis-reservas');
                       setMobileMenuOpen(false);
                     }}
-                    className="text-left py-2 hover:text-amber-800 flex items-center justify-between"
+                    className="text-left py-2 hover:text-[#9A4319] transition-colors flex items-center justify-between"
                   >
                     <span>Mis Reservas</span>
                     {clientActiveCount > 0 && (
-                      <span className="text-xs px-2 py-0.5 bg-amber-100 text-amber-900 rounded-full font-mono-numbers">
+                      <span className="text-xs px-2 py-0.5 bg-[#F5E9D0] text-[#7D3411] rounded-full font-mono-numbers">
                         {clientActiveCount}
                       </span>
                     )}
@@ -364,7 +364,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenAuth, onOpenSearch }) => {
                     setActiveView('admin-dashboard');
                     setMobileMenuOpen(false);
                   }}
-                  className="text-left py-2 hover:text-amber-800"
+                  className="text-left py-2 hover:text-[#9A4319] transition-colors"
                 >
                   Dashboard Ejecutivo
                 </button>
@@ -373,7 +373,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenAuth, onOpenSearch }) => {
                     setActiveView('admin-habitaciones');
                     setMobileMenuOpen(false);
                   }}
-                  className="text-left py-2 hover:text-amber-800"
+                  className="text-left py-2 hover:text-[#9A4319] transition-colors"
                 >
                   Gestión Habitaciones
                 </button>
@@ -382,7 +382,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenAuth, onOpenSearch }) => {
                     setActiveView('admin-reservas');
                     setMobileMenuOpen(false);
                   }}
-                  className="text-left py-2 hover:text-amber-800"
+                  className="text-left py-2 hover:text-[#9A4319] transition-colors"
                 >
                   Reservas del Hotel
                 </button>
@@ -391,7 +391,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenAuth, onOpenSearch }) => {
                     setActiveView('admin-calendario');
                     setMobileMenuOpen(false);
                   }}
-                  className="text-left py-2 hover:text-amber-800"
+                  className="text-left py-2 hover:text-[#9A4319] transition-colors"
                 >
                   Calendario Visual
                 </button>
@@ -400,7 +400,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenAuth, onOpenSearch }) => {
                     setActiveView('admin-clientes');
                     setMobileMenuOpen(false);
                   }}
-                  className="text-left py-2 hover:text-amber-800"
+                  className="text-left py-2 hover:text-[#9A4319] transition-colors"
                 >
                   Directorio Clientes
                 </button>
@@ -409,7 +409,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenAuth, onOpenSearch }) => {
                     setActiveView('admin-reportes');
                     setMobileMenuOpen(false);
                   }}
-                  className="text-left py-2 hover:text-amber-800"
+                  className="text-left py-2 hover:text-[#9A4319] transition-colors"
                 >
                   Reportes & Ocupación
                 </button>

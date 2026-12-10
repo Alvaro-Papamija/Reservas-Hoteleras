@@ -122,7 +122,7 @@ export const RoomDetailModal: React.FC<RoomDetailModalProps> = ({
   return (
     <AnimatePresence>
       <div
-        className="fixed inset-0 z-50 flex items-start justify-center p-3 sm:p-6 overflow-y-auto bg-stone-950/70 backdrop-blur-xs"
+        className="fixed inset-0 z-50 flex items-start justify-center p-3 sm:p-6 overflow-y-auto bg-[#161412]/75 backdrop-blur-xs"
         onMouseDown={(e) => {
           if (e.target === e.currentTarget) onClose();
         }}
@@ -135,7 +135,7 @@ export const RoomDetailModal: React.FC<RoomDetailModalProps> = ({
           animate={{ opacity: 1, scale: 1 }}
           exit={{ opacity: 0, scale: 0.96 }}
           transition={{ duration: 0.2 }}
-          className="bg-white rounded-3xl max-w-3xl w-full overflow-hidden shadow-2xl border border-stone-200 relative my-4 sm:my-8"
+          className="bg-white rounded-[28px] max-w-3xl w-full overflow-hidden shadow-2xl border border-[#E5DDD2] relative my-4 sm:my-8"
           onClick={(e) => e.stopPropagation()}
         >
           {/* Close button */}
@@ -182,8 +182,8 @@ export const RoomDetailModal: React.FC<RoomDetailModalProps> = ({
             )}
 
             {/* Photo Counter Badge */}
-            <div className="absolute top-4 left-4 z-20 bg-stone-900/80 backdrop-blur-md text-white text-[11px] font-semibold px-3 py-1 rounded-full flex items-center gap-1.5 border border-white/20">
-              <Images className="w-3.5 h-3.5 text-amber-400" />
+            <div className="absolute top-4 left-4 z-20 bg-[#161412]/80 backdrop-blur-md text-[#F7F4EE] text-[11px] font-semibold px-3 py-1 rounded-full flex items-center gap-1.5 border border-[#C89B3C]/30">
+              <Images className="w-3.5 h-3.5 text-[#E5C16C]" />
               <span>
                 Foto {selectedPhotoIndex + 1} de {photos.length}
               </span>
@@ -191,7 +191,7 @@ export const RoomDetailModal: React.FC<RoomDetailModalProps> = ({
 
             {/* Room Title on Banner Bottom */}
             <div className="absolute bottom-16 sm:bottom-20 left-6 right-6 text-white pointer-events-none">
-              <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-amber-300 mb-1">
+              <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#E5C16C] mb-1">
                 <span>{tipo?.nombre}</span>
                 <span aria-hidden="true">·</span>
                 <span>Piso {habitacion.piso}</span>
@@ -210,9 +210,9 @@ export const RoomDetailModal: React.FC<RoomDetailModalProps> = ({
                   <button
                     key={imgUrl + idx}
                     onClick={() => setSelectedPhotoIndex(idx)}
-                    className={`relative w-14 h-10 sm:w-16 sm:h-11 rounded-lg overflow-hidden shrink-0 transition-all border-2 ${
+                    className={`relative w-14 h-10 sm:w-16 sm:h-11 rounded-xl overflow-hidden shrink-0 transition-all border-2 ${
                       selectedPhotoIndex === idx
-                        ? 'border-amber-400 scale-105 shadow-md ring-2 ring-amber-400/40'
+                        ? 'border-[#E5C16C] scale-105 shadow-md ring-2 ring-[#C89B3C]/40'
                         : 'border-white/30 opacity-60 hover:opacity-100 hover:border-white'
                     }`}
                   >
@@ -231,43 +231,43 @@ export const RoomDetailModal: React.FC<RoomDetailModalProps> = ({
           <div className="p-6 sm:p-8 space-y-6 max-h-[calc(85vh-20rem)] overflow-y-auto">
             {/* Description */}
             <div>
-              <h4 className="text-xs font-bold uppercase tracking-wider text-stone-500 mb-2">
+              <h4 className="text-xs font-bold uppercase tracking-wider text-[#5C554E] mb-2">
                 Descripción del Espacio
               </h4>
-              <p className="text-stone-700 text-sm leading-relaxed">
+              <p className="text-[#1F1B18] text-sm leading-relaxed">
                 {habitacion.descripcion} Cada detalle ha sido concebido para garantizar reposo profundo: lencería de algodón egipcio, climatización silenciosa de alta eficiencia y acabados en maderas nativas certificadas.
               </p>
             </div>
 
             {/* Quick Specs Grid */}
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 py-4 border-y border-stone-100 text-xs text-stone-600">
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 py-4 border-y border-[#EFE9DF] text-xs text-[#5C554E]">
               <div className="flex flex-col">
-                <span className="text-stone-400">Capacidad:</span>
-                <span className="font-semibold text-stone-900 mt-0.5">Hasta {tipo?.capacidad} huéspedes</span>
+                <span className="text-[#5C554E]">Capacidad:</span>
+                <span className="font-semibold text-[#1F1B18] mt-0.5">Hasta {tipo?.capacidad} huéspedes</span>
               </div>
               <div className="flex flex-col">
-                <span className="text-stone-400">Ubicación:</span>
-                <span className="font-semibold text-stone-900 mt-0.5">Piso {habitacion.piso}</span>
+                <span className="text-[#5C554E]">Ubicación:</span>
+                <span className="font-semibold text-[#1F1B18] mt-0.5">Piso {habitacion.piso}</span>
               </div>
               <div className="flex flex-col">
-                <span className="text-stone-400">Check-in:</span>
-                <span className="font-semibold text-stone-900 mt-0.5">3:00 PM</span>
+                <span className="text-[#5C554E]">Check-in:</span>
+                <span className="font-semibold text-[#1F1B18] mt-0.5">3:00 PM</span>
               </div>
               <div className="flex flex-col">
-                <span className="text-stone-400">Check-out:</span>
-                <span className="font-semibold text-stone-900 mt-0.5">12:00 PM</span>
+                <span className="text-[#5C554E]">Check-out:</span>
+                <span className="font-semibold text-[#1F1B18] mt-0.5">12:00 PM</span>
               </div>
             </div>
 
             {/* Services List */}
             <div>
-              <h4 className="text-xs font-bold uppercase tracking-wider text-stone-500 mb-3">
+              <h4 className="text-xs font-bold uppercase tracking-wider text-[#5C554E] mb-3">
                 Servicios y Comodidades Incluidas
               </h4>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-stone-700">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-[#1F1B18]">
                 {habitacion.servicios.map((srv) => (
                   <div key={srv} className="flex items-center gap-2 py-1">
-                    <CheckCircle2 className="w-4 h-4 text-amber-700 shrink-0" />
+                    <CheckCircle2 className="w-4 h-4 text-[#9A4319] shrink-0" />
                     <span>{srv}</span>
                   </div>
                 ))}
@@ -275,18 +275,18 @@ export const RoomDetailModal: React.FC<RoomDetailModalProps> = ({
             </div>
 
             {/* Ratings and Reviews Section */}
-            <div className="pt-2 border-t border-stone-100">
+            <div className="pt-3 border-t border-[#EFE9DF]">
               <div className="flex items-center justify-between mb-3">
                 <div className="flex items-center gap-2">
-                  <h4 className="text-xs font-bold uppercase tracking-wider text-stone-900">
+                  <h4 className="text-xs font-bold uppercase tracking-wider text-[#1F1B18]">
                     Opiniones y Calificaciones
                   </h4>
-                  <div className="flex items-center gap-1 bg-amber-50 px-2 py-0.5 rounded-full border border-amber-200">
-                    <Star className="w-3.5 h-3.5 fill-amber-500 text-amber-500" />
-                    <span className="text-xs font-bold text-amber-900 font-mono-numbers">
+                  <div className="flex items-center gap-1 bg-[#FEF5E4] px-2.5 py-0.5 rounded-full border border-[#EED8A8]">
+                    <Star className="w-3.5 h-3.5 fill-[#C89B3C] text-[#C89B3C]" />
+                    <span className="text-xs font-bold text-[#9A4319] font-mono-numbers">
                       {ratingData.promedio > 0 ? ratingData.promedio.toFixed(1) : 'Nuevo'}
                     </span>
-                    <span className="text-[11px] text-amber-700 font-mono-numbers">
+                    <span className="text-[11px] text-[#5C554E] font-mono-numbers">
                       ({ratingData.total} {ratingData.total === 1 ? 'opinión' : 'opiniones'})
                     </span>
                   </div>
@@ -294,7 +294,7 @@ export const RoomDetailModal: React.FC<RoomDetailModalProps> = ({
               </div>
 
               {resenasHab.length === 0 ? (
-                <div className="p-4 bg-stone-50 rounded-xl text-stone-500 text-xs text-center border border-stone-200/60">
+                <div className="p-4 bg-[#FAF8F4] rounded-2xl text-[#5C554E] text-xs text-center border border-[#E5DDD2]">
                   Esta habitación aún no cuenta con reseñas de huéspedes. Sé el primero en compartir tu experiencia tras tu estancia.
                 </div>
               ) : (
@@ -302,27 +302,27 @@ export const RoomDetailModal: React.FC<RoomDetailModalProps> = ({
                   {resenasHab.slice(0, 3).map((r) => (
                     <div
                       key={r.id_resena}
-                      className="p-3.5 bg-stone-50 rounded-xl border border-stone-200/70 text-xs space-y-1.5"
+                      className="p-3.5 bg-[#FAF8F4] rounded-2xl border border-[#E5DDD2] text-xs space-y-1.5"
                     >
                       <div className="flex items-center justify-between">
-                        <span className="font-semibold text-stone-900">{r.cliente_nombre}</span>
+                        <span className="font-semibold text-[#1F1B18]">{r.cliente_nombre}</span>
                         <div className="flex items-center gap-1">
                           {[1, 2, 3, 4, 5].map((starVal) => (
                             <Star
                               key={starVal}
                               className={`w-3 h-3 ${
                                 starVal <= r.calificacion
-                                  ? 'fill-amber-400 text-amber-400'
-                                  : 'text-stone-300'
+                                  ? 'fill-[#C89B3C] text-[#C89B3C]'
+                                  : 'text-[#D5CABD]'
                               }`}
                             />
                           ))}
-                          <span className="text-[10px] text-stone-400 ml-1.5 font-mono-numbers">
+                          <span className="text-[10px] text-[#5C554E] ml-1.5 font-mono-numbers">
                             {r.fecha}
                           </span>
                         </div>
                       </div>
-                      <p className="text-stone-600 leading-relaxed italic">
+                      <p className="text-[#5C554E] leading-relaxed italic">
                         "{r.comentario}"
                       </p>
                     </div>
@@ -332,52 +332,52 @@ export const RoomDetailModal: React.FC<RoomDetailModalProps> = ({
             </div>
 
             {/* Interactive Availability Verification Box */}
-            <div className="bg-stone-50 border border-stone-200/90 rounded-2xl p-5 space-y-4">
+            <div className="bg-[#FAF8F4] border border-[#E5DDD2] rounded-2xl p-5 space-y-4">
               <div className="flex items-center justify-between">
-                <div className="flex items-center gap-2 text-xs font-bold text-stone-900 uppercase tracking-wider">
-                  <Calendar className="w-4 h-4 text-amber-700" />
+                <div className="flex items-center gap-2 text-xs font-bold text-[#1F1B18] uppercase tracking-wider">
+                  <Calendar className="w-4 h-4 text-[#9A4319]" />
                   <span>Verificar Disponibilidad y Cotizar</span>
                 </div>
-                <span className={`text-[11px] font-semibold px-2 py-0.5 rounded-full ${statusStyle.bg} ${statusStyle.text}`}>
+                <span className={`text-[11px] font-semibold px-2.5 py-0.5 rounded-full ${statusStyle.bg} ${statusStyle.text}`}>
                   {statusStyle.label}
                 </span>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="text-[11px] text-stone-500 block mb-1">Fecha de Entrada</label>
+                  <label className="text-[11px] text-[#5C554E] block mb-1">Fecha de Entrada</label>
                   <input
                     type="date"
                     min={getTodayISO()}
                     value={fechaEntrada}
                     onChange={(e) => setFechaEntrada(e.target.value)}
-                    className="w-full px-3 py-2 rounded-lg border border-stone-200 text-xs font-mono-numbers bg-white"
+                    className="w-full px-3 py-2 rounded-xl border border-[#E5DDD2] text-xs font-mono-numbers bg-white text-[#1F1B18] focus:ring-2 focus:ring-[#9A4319]/25 focus:border-[#9A4319] outline-none"
                   />
                 </div>
                 <div>
-                  <label className="text-[11px] text-stone-500 block mb-1">Fecha de Salida</label>
+                  <label className="text-[11px] text-[#5C554E] block mb-1">Fecha de Salida</label>
                   <input
                     type="date"
                     min={fechaEntrada || getTodayISO()}
                     value={fechaSalida}
                     onChange={(e) => setFechaSalida(e.target.value)}
-                    className="w-full px-3 py-2 rounded-lg border border-stone-200 text-xs font-mono-numbers bg-white"
+                    className="w-full px-3 py-2 rounded-xl border border-[#E5DDD2] text-xs font-mono-numbers bg-white text-[#1F1B18] focus:ring-2 focus:ring-[#9A4319]/25 focus:border-[#9A4319] outline-none"
                   />
                 </div>
               </div>
 
               {/* Status Message */}
               {hasOverlap ? (
-                <div className="p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-xs flex items-center gap-2">
+                <div className="p-3 rounded-xl bg-[#FDECEC] border border-[#F3C5C7] text-[#B4232A] text-xs flex items-center gap-2">
                   <ShieldAlert className="w-4 h-4 shrink-0" />
                   <span>
                     La habitación {habitacion.numero} ya tiene una reserva activa en esas fechas. Te invitamos a seleccionar otras fechas.
                   </span>
                 </div>
               ) : (
-                <div className="flex items-center justify-between text-xs text-stone-700 pt-2 border-t border-stone-200">
+                <div className="flex items-center justify-between text-xs text-[#1F1B18] pt-2 border-t border-[#E5DDD2]">
                   <span>{nights} {nights === 1 ? 'noche' : 'noches'} x {formatCOP(precio)}</span>
-                  <span className="font-bold text-amber-900 text-sm font-mono-numbers">
+                  <span className="font-bold text-[#9A4319] text-sm font-mono-numbers">
                     Total: {formatCOP(precio * nights)}
                   </span>
                 </div>
@@ -386,10 +386,10 @@ export const RoomDetailModal: React.FC<RoomDetailModalProps> = ({
           </div>
 
           {/* Modal Footer */}
-          <div className="p-6 bg-stone-50 border-t border-stone-200 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div className="p-6 bg-[#FAF8F4] border-t border-[#E5DDD2] flex flex-col sm:flex-row items-center justify-between gap-4">
             <div>
-              <span className="text-xs text-stone-400 block">Tarifa base por noche</span>
-              <span className="text-xl font-bold text-stone-900 font-mono-numbers">
+              <span className="text-xs text-[#5C554E] block">Tarifa base por noche</span>
+              <span className="text-xl font-bold text-[#1F1B18] font-mono-numbers">
                 {formatCOP(precio)}
               </span>
             </div>
@@ -397,17 +397,17 @@ export const RoomDetailModal: React.FC<RoomDetailModalProps> = ({
             <div className="flex items-center gap-3 w-full sm:w-auto">
               <button
                 onClick={onClose}
-                className="flex-1 sm:flex-none px-5 py-2.5 rounded-xl border border-stone-300 text-stone-700 hover:bg-stone-100 text-xs font-semibold transition-colors"
+                className="flex-1 sm:flex-none px-5 py-2.5 rounded-xl border border-[#E5DDD2] bg-white text-[#1F1B18] hover:bg-[#F0EAE0] text-xs font-semibold transition-colors"
               >
                 Cerrar
               </button>
               <button
                 onClick={() => onProceedToBook(habitacion, fechaEntrada, fechaSalida)}
                 disabled={hasOverlap || habitacion.estado === 'MANTENIMIENTO' || !habitacion.activa}
-                className={`flex-1 sm:flex-none px-6 py-2.5 rounded-xl text-xs font-semibold transition-all ${
+                className={`flex-1 sm:flex-none px-6 py-2.5 rounded-xl text-xs font-semibold ${
                   hasOverlap || habitacion.estado === 'MANTENIMIENTO' || !habitacion.activa
-                    ? 'bg-stone-300 text-stone-500 cursor-not-allowed'
-                    : 'bg-amber-700 hover:bg-amber-800 text-white shadow-xs'
+                    ? 'bg-[#EFE9DF] text-[#9C9389] cursor-not-allowed'
+                    : 'btn-terracotta text-white'
                 }`}
               >
                 Proceder a Reservar

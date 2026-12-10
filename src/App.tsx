@@ -116,7 +116,7 @@ const MainApp: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#FAF8F5] text-stone-900 selection:bg-amber-200">
+    <div className="min-h-screen flex flex-col bg-[#F7F4EE] text-[#1F1B18] selection:bg-[#F5E9D0]">
       {/* 3-Zone Contract Navbar */}
       <Navbar
         onOpenAuth={() => setIsAuthModalOpen(true)}
@@ -131,46 +131,46 @@ const MainApp: React.FC = () => {
             <HeroSection onSearch={handleHeroSearch} />
 
             {/* Curated Hotel Philosophy Banner */}
-            <section className="py-16 bg-white border-y border-stone-200/80">
+            <section className="py-16 sm:py-20 bg-[#F7F4EE]">
               <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-                  <div className="flex gap-4 items-start">
-                    <div className="w-10 h-10 rounded-xl bg-amber-50 text-amber-800 flex items-center justify-center shrink-0">
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+                  <div className="surface-card luxury-card rounded-3xl p-7 flex flex-col items-start gap-4">
+                    <div className="w-12 h-12 rounded-2xl bg-[#F5E9D0] text-[#9A4319] ring-1 ring-[#C89B3C]/30 flex items-center justify-center shrink-0">
                       <Waves className="w-5 h-5" />
                     </div>
                     <div>
-                      <h3 className="font-display font-bold text-base text-stone-900 mb-1">
+                      <h3 className="font-display font-bold text-lg text-[#1F1B18] mb-1.5">
                         Piscina Infinita & Solárium
                       </h3>
-                      <p className="text-xs text-stone-600 leading-relaxed">
+                      <p className="text-sm text-[#5C554E] leading-relaxed">
                         Espejo de agua rodeado de palmeras nativas y terrazas de piedra coralina para disfrutar del atardecer.
                       </p>
                     </div>
                   </div>
 
-                  <div className="flex gap-4 items-start">
-                    <div className="w-10 h-10 rounded-xl bg-amber-50 text-amber-800 flex items-center justify-center shrink-0">
+                  <div className="surface-card luxury-card rounded-3xl p-7 flex flex-col items-start gap-4">
+                    <div className="w-12 h-12 rounded-2xl bg-[#F5E9D0] text-[#9A4319] ring-1 ring-[#C89B3C]/30 flex items-center justify-center shrink-0">
                       <UtensilsCrossed className="w-5 h-5" />
                     </div>
                     <div>
-                      <h3 className="font-display font-bold text-base text-stone-900 mb-1">
+                      <h3 className="font-display font-bold text-lg text-[#1F1B18] mb-1.5">
                         Gastronomía de Origen
                       </h3>
-                      <p className="text-xs text-stone-600 leading-relaxed">
+                      <p className="text-sm text-[#5C554E] leading-relaxed">
                         Desayuno buffet incluido con ingredientes de fincas locales, café especial de altura y panadería artesanal.
                       </p>
                     </div>
                   </div>
 
-                  <div className="flex gap-4 items-start">
-                    <div className="w-10 h-10 rounded-xl bg-amber-50 text-amber-800 flex items-center justify-center shrink-0">
+                  <div className="surface-card luxury-card rounded-3xl p-7 flex flex-col items-start gap-4">
+                    <div className="w-12 h-12 rounded-2xl bg-[#F5E9D0] text-[#9A4319] ring-1 ring-[#C89B3C]/30 flex items-center justify-center shrink-0">
                       <ShieldCheck className="w-5 h-5" />
                     </div>
                     <div>
-                      <h3 className="font-display font-bold text-base text-stone-900 mb-1">
+                      <h3 className="font-display font-bold text-lg text-[#1F1B18] mb-1.5">
                         Reserva Directa Garantizada
                       </h3>
-                      <p className="text-xs text-stone-600 leading-relaxed">
+                      <p className="text-sm text-[#5C554E] leading-relaxed">
                         Sin cobros adicionales, confirmación instantánea con código oficial y política de cancelación sin costo hasta 48 horas.
                       </p>
                     </div>
@@ -187,38 +187,43 @@ const MainApp: React.FC = () => {
             />
 
             {/* Luxury Story Section with Travertine Textures */}
-            <section className="py-20 bg-stone-900 text-white relative overflow-hidden">
-              <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <section className="py-20 sm:py-24 bg-[#161412] text-white relative overflow-hidden">
+              <div className="gold-divider-full absolute top-0 inset-x-0" />
+              <div className="ambient-orb -top-28 -right-24 opacity-40" />
+              <div className="ambient-orb -bottom-32 -left-24 opacity-40" style={{ animationDelay: '-4s' }} />
+
+              <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
                   <div>
-                    <div className="text-xs font-semibold uppercase tracking-widest text-amber-400 mb-3">
+                    <span className="gold-hairline mb-3 block" />
+                    <div className="text-xs font-semibold uppercase tracking-widest text-[#E5C16C] mb-3">
                       Hospitalidad de Autor
                     </div>
                     <h2 className="font-serif-luxury text-3xl sm:text-4xl font-normal leading-tight mb-6">
                       Una experiencia creada para detener el tiempo y reconectar con los sentidos
                     </h2>
-                    <p className="text-sm text-stone-300 leading-relaxed mb-6">
+                    <p className="text-sm sm:text-[15px] text-[#D7CFC5] leading-relaxed mb-8">
                       Cada una de nuestras 30 habitaciones combina acabados en travertino, maderas recuperadas y terrazas privadas concebidas para el descanso total. Ya sea en un viaje individual, una escapada romántica o vacaciones familiares, nuestro equipo brinda atención discreta y esmerada.
                     </p>
 
-                    <div className="grid grid-cols-2 sm:grid-cols-3 gap-6 pt-6 border-t border-stone-800 text-xs">
-                      <div>
-                        <div className="text-2xl font-bold font-mono-numbers text-amber-400">30</div>
-                        <div className="text-stone-400 mt-1">Suites Exclusivas</div>
+                    <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 pt-6 border-t border-[#2D2722]">
+                      <div className="bg-[#231F1C]/90 border border-[#C89B3C]/20 rounded-2xl p-4">
+                        <div className="text-2xl font-bold font-mono-numbers text-[#E5C16C]">30</div>
+                        <div className="text-xs text-[#BEB5AA] mt-1">Suites Exclusivas</div>
                       </div>
-                      <div>
-                        <div className="text-2xl font-bold font-mono-numbers text-amber-400">3</div>
-                        <div className="text-stone-400 mt-1">Pisos de Diseño</div>
+                      <div className="bg-[#231F1C]/90 border border-[#C89B3C]/20 rounded-2xl p-4">
+                        <div className="text-2xl font-bold font-mono-numbers text-[#E5C16C]">3</div>
+                        <div className="text-xs text-[#BEB5AA] mt-1">Pisos de Diseño</div>
                       </div>
-                      <div>
-                        <div className="text-2xl font-bold font-mono-numbers text-amber-400">100%</div>
-                        <div className="text-stone-400 mt-1">Disponibilidad Real</div>
+                      <div className="bg-[#231F1C]/90 border border-[#C89B3C]/20 rounded-2xl p-4 col-span-2 sm:col-span-1">
+                        <div className="text-2xl font-bold font-mono-numbers text-[#E5C16C]">100%</div>
+                        <div className="text-xs text-[#BEB5AA] mt-1">Disponibilidad Real</div>
                       </div>
                     </div>
                   </div>
 
                   {/* Photo Mosaic with WebP & Lazy Loading */}
-                  <div className="relative aspect-[4/3] rounded-3xl overflow-hidden shadow-2xl border border-stone-800 group">
+                  <div className="relative aspect-[4/3] rounded-[28px] overflow-hidden shadow-2xl border border-[#C89B3C]/25 ring-1 ring-white/5 group">
                     <picture>
                       <source
                         srcSet="/images/suite_presidencial_lujo_1794431399634.webp"
@@ -234,6 +239,10 @@ const MainApp: React.FC = () => {
                         className="w-full h-full object-cover group-hover:scale-106 transition-transform duration-700 ease-out"
                       />
                     </picture>
+                    <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#161412]/70 to-transparent pointer-events-none" />
+                    <div className="absolute bottom-4 left-4 bg-[#161412]/80 backdrop-blur-md text-[#F5E9D0] border border-[#C89B3C]/30 text-[11px] font-medium px-3.5 py-1.5 rounded-full">
+                      Suite Presidencial Solárium · Terraza Privada
+                    </div>
                   </div>
                 </div>
               </div>

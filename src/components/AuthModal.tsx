@@ -216,7 +216,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
   return (
     <AnimatePresence>
       <div
-        className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 overflow-y-auto bg-stone-950/80 backdrop-blur-xs"
+        className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 overflow-y-auto bg-[#161412]/80 backdrop-blur-xs"
         onMouseDown={(e) => {
           if (e.target === e.currentTarget) onClose();
         }}
@@ -228,13 +228,13 @@ export const AuthModal: React.FC<AuthModalProps> = ({
           initial={{ opacity: 0, scale: 0.95, y: 10 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.95, y: 10 }}
-          className="bg-white rounded-3xl max-w-xl w-full p-7 sm:p-10 shadow-2xl border border-stone-200 relative max-h-[92vh] overflow-y-auto"
+          className="bg-white rounded-[28px] max-w-xl w-full p-7 sm:p-10 shadow-2xl border border-[#E5DDD2] relative max-h-[92vh] overflow-y-auto"
           onClick={(e) => e.stopPropagation()}
         >
           {/* Botón Cerrar */}
           <button
             onClick={onClose}
-            className="absolute top-5 right-5 w-9 h-9 rounded-full hover:bg-stone-100 flex items-center justify-center text-stone-400 hover:text-stone-700 transition-colors"
+            className="absolute top-5 right-5 w-10 h-10 rounded-full hover:bg-[#F0EAE0] flex items-center justify-center text-[#5C554E] hover:text-[#1F1B18] transition-colors"
             aria-label="Cerrar modal"
           >
             <X className="w-5 h-5" />
@@ -242,16 +242,16 @@ export const AuthModal: React.FC<AuthModalProps> = ({
 
           {/* Encabezado */}
           <div className="text-center mb-7">
-            <div className="w-14 h-14 rounded-2xl bg-amber-800 text-amber-50 flex items-center justify-center mx-auto mb-3 shadow-sm">
-              <Lock className="w-7 h-7 text-amber-200" />
+            <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-[#9A4319] to-[#7D3411] ring-1 ring-[#C89B3C]/35 text-[#F5E9D0] flex items-center justify-center mx-auto mb-3 shadow-sm">
+              <Lock className="w-7 h-7 text-[#E5C16C]" />
             </div>
-            <h3 className="text-2xl font-display font-bold text-stone-900">
+            <h3 className="text-2xl font-display font-bold text-[#1F1B18]">
               Autenticación & Seguridad
             </h3>
-            <p className="text-sm text-stone-500 mt-1">
+            <p className="text-sm text-[#5C554E] mt-1">
               {isAuthenticated ? (
                 <span>
-                  Sesión activa: <strong className="text-stone-800">{currentUser.nombre}</strong> ({currentRole})
+                  Sesión activa: <strong className="text-[#1F1B18]">{currentUser.nombre}</strong> ({currentRole})
                 </span>
               ) : (
                 <span>Accede a tus reservas y gestiona tu estancia con total seguridad.</span>
@@ -262,22 +262,22 @@ export const AuthModal: React.FC<AuthModalProps> = ({
           {/* Estado de sesión activa: solo mostrar perfil y botón de Cerrar Sesión para evitar filtración de datos */}
           {isAuthenticated ? (
             <div className="space-y-4">
-              <div className="p-4 bg-amber-50/70 border border-amber-200 rounded-2xl flex items-center gap-3.5">
-                <div className="w-11 h-11 rounded-xl bg-amber-800 text-white flex items-center justify-center font-bold text-sm shadow-xs shrink-0">
+              <div className="p-4 bg-[#FEF5E4] border border-[#EED8A8] rounded-2xl flex items-center gap-3.5">
+                <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-[#9A4319] to-[#7D3411] text-white flex items-center justify-center font-bold text-sm shadow-xs shrink-0">
                   {(currentUser.nombre || 'US').substring(0, 2).toUpperCase()}
                 </div>
                 <div className="min-w-0">
-                  <div className="text-sm font-bold text-stone-900 truncate">{currentUser.nombre}</div>
-                  <div className="text-xs text-stone-600 truncate">{currentUser.correo}</div>
-                  <span className="inline-block mt-1 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider rounded-full bg-stone-900 text-amber-300">
+                  <div className="text-sm font-bold text-[#1F1B18] truncate">{currentUser.nombre}</div>
+                  <div className="text-xs text-[#5C554E] truncate">{currentUser.correo}</div>
+                  <span className="inline-block mt-1 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider rounded-full bg-[#161412] text-[#E5C16C]">
                     {currentRole}
                   </span>
                 </div>
               </div>
 
               {successMessage && (
-                <div className="p-3 bg-emerald-50 border border-emerald-200 rounded-xl flex items-center gap-2 text-emerald-800 text-xs font-medium">
-                  <CheckCircle2 className="w-4 h-4 shrink-0 text-emerald-600" />
+                <div className="p-3 bg-[#E7F4ED] border border-[#BBE0CB] rounded-xl flex items-center gap-2 text-[#1E6B47] text-xs font-medium">
+                  <CheckCircle2 className="w-4 h-4 shrink-0 text-[#1E6B47]" />
                   <span>{successMessage}</span>
                 </div>
               )}
@@ -295,7 +295,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                   setSuccessMessage('Sesión finalizada con éxito.');
                   setTimeout(() => setSuccessMessage(null), 2000);
                 }}
-                className="w-full py-2.5 px-4 bg-rose-600 hover:bg-rose-700 text-white rounded-xl text-xs font-bold flex items-center justify-center gap-2 transition-colors shadow-sm cursor-pointer"
+                className="w-full py-2.5 px-4 bg-[#B4232A] hover:bg-[#931C22] text-white rounded-xl text-xs font-bold flex items-center justify-center gap-2 transition-colors shadow-sm cursor-pointer"
               >
                 <LogOut className="w-4 h-4" />
                 <span>Cerrar Sesión</span>
@@ -304,7 +304,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
           ) : (
             <>
           {/* Selector de Pestañas: Login vs Registro */}
-          <div className="grid grid-cols-2 p-1 bg-stone-100 rounded-2xl mb-5">
+          <div className="grid grid-cols-2 p-1 bg-[#F0EAE0] border border-[#E5DDD2] rounded-2xl mb-5">
             <button
               type="button"
               onClick={() => {
@@ -312,10 +312,10 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                 setGlobalError(null);
                 setFieldErrors({});
               }}
-              className={`py-2.5 text-sm font-semibold rounded-xl transition-all ${
+              className={`py-2.5 text-sm font-semibold rounded-xl transition-colors ${
                 activeTab === 'login'
-                  ? 'bg-white text-stone-900 shadow-xs'
-                  : 'text-stone-500 hover:text-stone-800'
+                  ? 'bg-white text-[#1F1B18] shadow-xs'
+                  : 'text-[#5C554E] hover:text-[#1F1B18]'
               }`}
             >
               Iniciar Sesión
@@ -327,10 +327,10 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                 setGlobalError(null);
                 setFieldErrors({});
               }}
-              className={`py-2.5 text-sm font-semibold rounded-xl transition-all ${
+              className={`py-2.5 text-sm font-semibold rounded-xl transition-colors ${
                 activeTab === 'register'
-                  ? 'bg-white text-stone-900 shadow-xs'
-                  : 'text-stone-500 hover:text-stone-800'
+                  ? 'bg-white text-[#1F1B18] shadow-xs'
+                  : 'text-[#5C554E] hover:text-[#1F1B18]'
               }`}
             >
               Crear Cuenta
@@ -339,11 +339,11 @@ export const AuthModal: React.FC<AuthModalProps> = ({
 
           {/* Alerta de Bloqueo por Fuerza Bruta (OWASP Rate Limiting) */}
           {isLocked && (
-            <div className="mb-4 p-3 bg-rose-50 border border-rose-200 rounded-2xl flex items-start gap-2.5 text-xs text-rose-800">
-              <AlertTriangle className="w-4 h-4 text-rose-600 shrink-0 mt-0.5" />
+            <div className="mb-4 p-3 bg-[#FDECEC] border border-[#F3C5C7] rounded-2xl flex items-start gap-2.5 text-xs text-[#B4232A]">
+              <AlertTriangle className="w-4 h-4 text-[#B4232A] shrink-0 mt-0.5" />
               <div>
                 <p className="font-bold">Acceso bloqueado temporalmente por seguridad</p>
-                <p className="text-[11px] text-rose-700 mt-0.5">
+                <p className="text-[11px] text-[#B4232A] mt-0.5">
                   Demasiados intentos fallidos. Tiempo de espera:{' '}
                   <span className="font-bold font-mono">
                     {Math.floor(lockoutRemaining / 60)}m {lockoutRemaining % 60}s
@@ -355,15 +355,15 @@ export const AuthModal: React.FC<AuthModalProps> = ({
 
           {/* Mensajes Globales de Error / Éxito */}
           {globalError && !isLocked && (
-            <div className="mb-4 p-3 bg-rose-50 border border-rose-200 rounded-2xl flex items-center gap-2 text-xs text-rose-800 font-medium animate-shake">
-              <AlertTriangle className="w-4 h-4 text-rose-600 shrink-0" />
+            <div className="mb-4 p-3 bg-[#FDECEC] border border-[#F3C5C7] rounded-2xl flex items-center gap-2 text-xs text-[#B4232A] font-medium animate-shake">
+              <AlertTriangle className="w-4 h-4 text-[#B4232A] shrink-0" />
               <span>{globalError}</span>
             </div>
           )}
 
           {successMessage && (
-            <div className="mb-4 p-3 bg-emerald-50 border border-emerald-200 rounded-2xl flex items-center gap-2 text-xs text-emerald-800 font-medium">
-              <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+            <div className="mb-4 p-3 bg-[#E7F4ED] border border-[#BBE0CB] rounded-2xl flex items-center gap-2 text-xs text-[#1E6B47] font-medium">
+              <CheckCircle2 className="w-4 h-4 text-[#1E6B47] shrink-0" />
               <span>{successMessage}</span>
             </div>
           )}
@@ -373,11 +373,11 @@ export const AuthModal: React.FC<AuthModalProps> = ({
             {/* Campo Nombre (Solo en Registro) */}
             {activeTab === 'register' && (
               <div>
-                <label className="block text-sm font-semibold text-stone-700 mb-1.5">
+                <label className="block text-sm font-semibold text-[#1F1B18] mb-1.5">
                   Nombre Completo
                 </label>
                 <div className="relative">
-                  <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-stone-400">
+                  <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-[#5C554E]">
                     <User className="w-4 h-4" />
                   </div>
                   <input
@@ -389,24 +389,24 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                     }}
                     placeholder="Ej. Juan Pérez"
                     disabled={isLocked || isLoading}
-                    className={`w-full pl-10 pr-4 py-3 text-sm rounded-xl border bg-white focus:outline-hidden focus:ring-2 focus:ring-amber-800 transition-all ${
-                      fieldErrors.nombre ? 'border-rose-400 bg-rose-50/20' : 'border-stone-200'
+                    className={`w-full pl-10 pr-4 py-3 text-sm rounded-xl border bg-[#FAF8F4] text-[#1F1B18] focus:bg-white focus:outline-hidden focus:ring-2 focus:ring-[#9A4319]/25 focus:border-[#9A4319] transition-colors ${
+                      fieldErrors.nombre ? 'border-[#B4232A] bg-[#FDECEC]/30' : 'border-[#E5DDD2]'
                     }`}
                   />
                 </div>
                 {fieldErrors.nombre && (
-                  <p className="text-[11px] text-rose-600 mt-1 font-medium">{fieldErrors.nombre}</p>
+                  <p className="text-[11px] text-[#B4232A] mt-1 font-medium">{fieldErrors.nombre}</p>
                 )}
               </div>
             )}
 
             {/* Campo Correo */}
             <div>
-              <label className="block text-sm font-semibold text-stone-700 mb-1.5">
+              <label className="block text-sm font-semibold text-[#1F1B18] mb-1.5">
                 Correo Electrónico
               </label>
               <div className="relative">
-                <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-stone-400">
+                <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-[#5C554E]">
                   <Mail className="w-4 h-4" />
                 </div>
                 <input
@@ -419,23 +419,23 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                   placeholder="ejemplo@hotelalborada.com"
                   disabled={isLocked || isLoading}
                   autoComplete="email"
-                  className={`w-full pl-10 pr-4 py-3 text-sm rounded-xl border bg-white focus:outline-hidden focus:ring-2 focus:ring-amber-800 transition-all ${
-                    fieldErrors.correo ? 'border-rose-400 bg-rose-50/20' : 'border-stone-200'
+                  className={`w-full pl-10 pr-4 py-3 text-sm rounded-xl border bg-[#FAF8F4] text-[#1F1B18] focus:bg-white focus:outline-hidden focus:ring-2 focus:ring-[#9A4319]/25 focus:border-[#9A4319] transition-colors ${
+                    fieldErrors.correo ? 'border-[#B4232A] bg-[#FDECEC]/30' : 'border-[#E5DDD2]'
                   }`}
                 />
               </div>
               {fieldErrors.correo && (
-                <p className="text-[11px] text-rose-600 mt-1 font-medium">{fieldErrors.correo}</p>
+                <p className="text-[11px] text-[#B4232A] mt-1 font-medium">{fieldErrors.correo}</p>
               )}
             </div>
 
             {/* Campo Contraseña */}
             <div>
-              <label className="block text-sm font-semibold text-stone-700 mb-1.5">
+              <label className="block text-sm font-semibold text-[#1F1B18] mb-1.5">
                 Contraseña
               </label>
               <div className="relative">
-                <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-stone-400">
+                <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-[#5C554E]">
                   <Lock className="w-4 h-4" />
                 </div>
                 <input
@@ -448,33 +448,33 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                   placeholder="Mínimo 6 caracteres"
                   disabled={isLocked || isLoading}
                   autoComplete={activeTab === 'login' ? 'current-password' : 'new-password'}
-                  className={`w-full pl-10 pr-11 py-3 text-sm rounded-xl border bg-white focus:outline-hidden focus:ring-2 focus:ring-amber-800 transition-all ${
-                    fieldErrors.contrasena ? 'border-rose-400 bg-rose-50/20' : 'border-stone-200'
+                  className={`w-full pl-10 pr-11 py-3 text-sm rounded-xl border bg-[#FAF8F4] text-[#1F1B18] focus:bg-white focus:outline-hidden focus:ring-2 focus:ring-[#9A4319]/25 focus:border-[#9A4319] transition-colors ${
+                    fieldErrors.contrasena ? 'border-[#B4232A] bg-[#FDECEC]/30' : 'border-[#E5DDD2]'
                   }`}
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
-                  className="absolute inset-y-0 right-0 pr-3 flex items-center text-stone-400 hover:text-stone-700"
+                  className="absolute inset-y-0 right-0 pr-3 flex items-center text-[#5C554E] hover:text-[#1F1B18]"
                   tabIndex={-1}
                 >
                   {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                 </button>
               </div>
               {fieldErrors.contrasena && (
-                <p className="text-[11px] text-rose-600 mt-1 font-medium">{fieldErrors.contrasena}</p>
+                <p className="text-[11px] text-[#B4232A] mt-1 font-medium">{fieldErrors.contrasena}</p>
               )}
             </div>
 
             {/* Casillas de Cumplimiento Legal Colombiano (Solo en Registro) */}
             {activeTab === 'register' && (
-              <div className="pt-2 pb-1 space-y-2 border-t border-stone-100 text-[11px] text-stone-600">
+              <div className="pt-2 pb-1 space-y-2 border-t border-[#EFE9DF] text-[11px] text-[#5C554E]">
                 <label className="flex items-start gap-2 cursor-pointer select-none">
                   <input
                     type="checkbox"
                     checked={authAceptaTerminos}
                     onChange={(e) => setAuthAceptaTerminos(e.target.checked)}
-                    className="mt-0.5 rounded border-stone-300 text-amber-800 focus:ring-amber-800 w-3.5 h-3.5 shrink-0"
+                    className="mt-0.5 rounded border-[#D5CABD] accent-[#9A4319] w-3.5 h-3.5 shrink-0"
                     required
                   />
                   <span>
@@ -482,12 +482,12 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                     <button
                       type="button"
                       onClick={() => onOpenLegal?.('terminos')}
-                      className="text-amber-800 underline font-semibold hover:text-amber-900 inline-flex items-center gap-0.5"
+                      className="text-[#9A4319] underline font-semibold hover:text-[#7D3411] inline-flex items-center gap-0.5"
                     >
                       Términos y Condiciones
                       <ExternalLink className="w-2.5 h-2.5" />
                     </button>{' '}
-                    de Alborada Hotel Boutique. <span className="text-rose-500 font-bold">*</span>
+                    de Alborada Hotel Boutique. <span className="text-[#B4232A] font-bold">*</span>
                   </span>
                 </label>
 
@@ -496,7 +496,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                     type="checkbox"
                     checked={authAutorizaDatos}
                     onChange={(e) => setAuthAutorizaDatos(e.target.checked)}
-                    className="mt-0.5 rounded border-stone-300 text-amber-800 focus:ring-amber-800 w-3.5 h-3.5 shrink-0"
+                    className="mt-0.5 rounded border-[#D5CABD] accent-[#9A4319] w-3.5 h-3.5 shrink-0"
                     required
                   />
                   <span>
@@ -504,12 +504,12 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                     <button
                       type="button"
                       onClick={() => onOpenLegal?.('privacidad')}
-                      className="text-amber-800 underline font-semibold hover:text-amber-900 inline-flex items-center gap-0.5"
+                      className="text-[#9A4319] underline font-semibold hover:text-[#7D3411] inline-flex items-center gap-0.5"
                     >
                       Política de Tratamiento de Información (PTI)
                       <ExternalLink className="w-2.5 h-2.5" />
                     </button>{' '}
-                    (Ley 1581 de 2012). <span className="text-rose-500 font-bold">*</span>
+                    (Ley 1581 de 2012). <span className="text-[#B4232A] font-bold">*</span>
                   </span>
                 </label>
               </div>
@@ -518,16 +518,16 @@ export const AuthModal: React.FC<AuthModalProps> = ({
             {/* Recordar Sesión */}
             {activeTab === 'login' && (
               <div className="flex items-center justify-between text-xs pt-1">
-                <label className="flex items-center gap-2 cursor-pointer text-stone-600 select-none">
+                <label className="flex items-center gap-2 cursor-pointer text-[#5C554E] select-none">
                   <input
                     type="checkbox"
                     checked={persistSession}
                     onChange={(e) => setPersistSession(e.target.checked)}
-                    className="rounded border-stone-300 text-amber-800 focus:ring-amber-800 w-3.5 h-3.5"
+                    className="rounded border-[#D5CABD] accent-[#9A4319] w-3.5 h-3.5"
                   />
                   <span>Recordar sesión</span>
                 </label>
-                <span className="text-[11px] text-stone-400 italic">Sesión con token seguro</span>
+                <span className="text-[11px] text-[#5C554E] italic">Sesión con token seguro</span>
               </div>
             )}
 
@@ -535,7 +535,11 @@ export const AuthModal: React.FC<AuthModalProps> = ({
             <button
               type="submit"
               disabled={isLocked || isLoading}
-              className="w-full py-3.5 px-5 bg-amber-800 hover:bg-amber-900 disabled:bg-stone-300 text-white rounded-xl text-sm font-bold transition-all shadow-md hover:shadow-lg flex items-center justify-center gap-2 cursor-pointer disabled:cursor-not-allowed"
+              className={`w-full py-3.5 px-5 rounded-xl text-sm font-bold flex items-center justify-center gap-2 ${
+                isLocked || isLoading
+                  ? 'bg-[#EFE9DF] text-[#9C9389] cursor-not-allowed'
+                  : 'btn-terracotta text-white cursor-pointer'
+              }`}
             >
               {isLoading ? (
                 <>

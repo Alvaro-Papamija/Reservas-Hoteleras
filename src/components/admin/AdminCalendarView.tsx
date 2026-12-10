@@ -128,41 +128,42 @@ export const AdminCalendarView: React.FC = () => {
   return (
     <div className="py-8 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
       {/* Header & Controls */}
-      <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-4 border-b border-stone-200">
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-5 border-b border-[#E5DDD2]">
         <div>
-          <div className="text-xs font-semibold uppercase tracking-wider text-amber-800 mb-1">
+          <span className="gold-hairline mb-2.5 block" />
+          <div className="text-xs font-semibold uppercase tracking-wider text-[#9A4319] mb-1">
             Planeación & Asignación
           </div>
-          <h1 className="text-3xl font-display font-bold text-stone-900 tracking-tight">
+          <h1 className="text-3xl font-display font-bold text-[#1F1B18] tracking-tight">
             Calendario Visual de Reservas
           </h1>
-          <p className="text-sm text-stone-600 mt-1">
+          <p className="text-sm text-[#5C554E] mt-1">
             Línea temporal de ocupación por habitación, llegadas y salidas de huéspedes.
           </p>
         </div>
 
         {/* Month Selector Controls */}
-        <div className="flex items-center gap-2 bg-white p-1.5 rounded-2xl border border-stone-200 shadow-xs self-start md:self-auto">
+        <div className="surface-card flex items-center gap-2 p-1.5 rounded-2xl self-start md:self-auto">
           <button
             onClick={handlePrevMonth}
-            className="p-2 rounded-xl text-stone-600 hover:text-stone-900 hover:bg-stone-100 transition-colors"
+            className="p-2 rounded-xl text-[#5C554E] hover:text-[#1F1B18] hover:bg-[#F0EAE0] transition-colors"
             title="Mes anterior"
           >
             <ChevronLeft className="w-4 h-4" />
           </button>
           
           <div className="px-3 text-center min-w-[150px]">
-            <span className="font-display font-bold text-stone-900 text-sm block">
+            <span className="font-display font-bold text-[#1F1B18] text-sm block">
               {MONTH_NAMES[currentMonth]} {currentYear}
             </span>
-            <span className="text-[10px] text-stone-400">
+            <span className="text-[10px] text-[#5C554E]">
               {daysInMonth} días · {monthReservas.length} reservas activas
             </span>
           </div>
 
           <button
             onClick={handleNextMonth}
-            className="p-2 rounded-xl text-stone-600 hover:text-stone-900 hover:bg-stone-100 transition-colors"
+            className="p-2 rounded-xl text-[#5C554E] hover:text-[#1F1B18] hover:bg-[#F0EAE0] transition-colors"
             title="Mes siguiente"
           >
             <ChevronRight className="w-4 h-4" />
@@ -170,7 +171,7 @@ export const AdminCalendarView: React.FC = () => {
 
           <button
             onClick={handleResetToday}
-            className="ml-1 px-3 py-1.5 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-700 text-xs font-medium transition-colors"
+            className="ml-1 px-3 py-1.5 rounded-xl bg-[#F0EAE0] hover:bg-[#E5DDD2] text-[#1F1B18] text-xs font-semibold transition-colors"
           >
             Diciembre 2026
           </button>
@@ -178,16 +179,16 @@ export const AdminCalendarView: React.FC = () => {
       </div>
 
       {/* Filter and KPI bar */}
-      <div className="grid grid-cols-1 md:grid-cols-4 gap-4 items-center bg-white p-4 rounded-2xl border border-stone-200 shadow-xs">
+      <div className="surface-card grid grid-cols-1 md:grid-cols-4 gap-4 items-center p-5 rounded-3xl">
         {/* Floor Filter */}
         <div>
-          <label className="text-[11px] font-semibold text-stone-500 uppercase tracking-wider block mb-1">
+          <label className="text-[11px] font-semibold text-[#5C554E] uppercase tracking-wider block mb-1.5">
             Filtrar por Piso
           </label>
           <select
             value={selectedPiso}
             onChange={(e) => setSelectedPiso(e.target.value === 'TODOS' ? 'TODOS' : Number(e.target.value))}
-            className="w-full text-xs px-3 py-2 rounded-xl border border-stone-200 bg-stone-50 font-medium"
+            className="w-full text-xs px-3 py-2.5 rounded-xl border border-[#E5DDD2] bg-[#FAF8F4] text-[#1F1B18] font-medium focus:bg-white focus:ring-2 focus:ring-[#9A4319]/25 focus:border-[#9A4319] outline-none"
           >
             <option value="TODOS">Todos los pisos (30 hab)</option>
             <option value="1">Piso 1 (Hab 101-110)</option>
@@ -198,13 +199,13 @@ export const AdminCalendarView: React.FC = () => {
 
         {/* Room Type Filter */}
         <div>
-          <label className="text-[11px] font-semibold text-stone-500 uppercase tracking-wider block mb-1">
+          <label className="text-[11px] font-semibold text-[#5C554E] uppercase tracking-wider block mb-1.5">
             Tipo de Habitación
           </label>
           <select
             value={selectedTipo}
             onChange={(e) => setSelectedTipo(e.target.value === 'TODOS' ? 'TODOS' : Number(e.target.value))}
-            className="w-full text-xs px-3 py-2 rounded-xl border border-stone-200 bg-stone-50 font-medium"
+            className="w-full text-xs px-3 py-2.5 rounded-xl border border-[#E5DDD2] bg-[#FAF8F4] text-[#1F1B18] font-medium focus:bg-white focus:ring-2 focus:ring-[#9A4319]/25 focus:border-[#9A4319] outline-none"
           >
             <option value="TODOS">Todos los tipos</option>
             {tipos.map((t) => (
@@ -216,46 +217,50 @@ export const AdminCalendarView: React.FC = () => {
         </div>
 
         {/* Global Occupancy Metric */}
-        <div className="flex items-center gap-3 p-3 bg-amber-50 rounded-xl border border-amber-200/80">
-          <div className="w-10 h-10 rounded-lg bg-amber-700 text-white flex items-center justify-center font-bold text-sm shrink-0">
+        <div className="flex items-center gap-3 p-3.5 bg-[#FEF5E4] rounded-2xl border border-[#EED8A8]">
+          <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#9A4319] to-[#7D3411] text-white flex items-center justify-center font-bold text-sm shrink-0 font-mono-numbers">
             {occupancyPercentage}%
           </div>
           <div>
-            <span className="text-[11px] font-bold uppercase text-amber-900 block">
+            <span className="text-[11px] font-bold uppercase text-[#9A4319] block">
               Ocupación del Mes
             </span>
-            <span className="text-xs text-amber-800">
+            <span className="text-xs text-[#5C554E] font-medium">
               {totalOccupiedRoomNights} noches reservadas
             </span>
           </div>
         </div>
 
         {/* Color Legend */}
-        <div className="flex flex-wrap items-center gap-2 text-[11px] text-stone-600 justify-start md:justify-end">
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-[11px] text-[#5C554E] justify-start md:justify-end font-medium">
           <div className="flex items-center gap-1.5">
-            <span className="w-3 h-3 rounded-md bg-emerald-600 inline-block" />
+            <span className="w-3 h-3 rounded-md bg-[#1E6B47] inline-block" />
             <span>Confirmada</span>
           </div>
           <div className="flex items-center gap-1.5">
-            <span className="w-3 h-3 rounded-md bg-amber-500 inline-block" />
+            <span className="w-3 h-3 rounded-md bg-[#1E4E79] inline-block" />
+            <span>En Hospedaje</span>
+          </div>
+          <div className="flex items-center gap-1.5">
+            <span className="w-3 h-3 rounded-md bg-[#C89B3C] inline-block" />
             <span>Pendiente</span>
           </div>
           <div className="flex items-center gap-1.5">
-            <span className="w-3 h-3 rounded-md bg-stone-500 inline-block" />
+            <span className="w-3 h-3 rounded-md bg-[#5C554E] inline-block" />
             <span>Finalizada</span>
           </div>
         </div>
       </div>
 
       {/* Gantt Timeline View */}
-      <div className="bg-white rounded-2xl border border-stone-200 shadow-xs overflow-hidden">
+      <div className="surface-card rounded-3xl overflow-hidden">
         <div className="overflow-x-auto">
           <div className="inline-block min-w-full align-middle">
             <table className="min-w-full border-collapse text-left">
               <thead>
-                <tr className="bg-stone-50 border-b border-stone-200">
+                <tr className="bg-[#FAF8F4] border-b border-[#E5DDD2]">
                   {/* Fixed left header: Room Info */}
-                  <th className="sticky left-0 z-20 bg-stone-50 px-4 py-3 text-xs font-bold text-stone-700 uppercase tracking-wider min-w-[150px] border-r border-stone-200">
+                  <th className="sticky left-0 z-20 bg-[#FAF8F4] px-4 py-3 text-xs font-bold text-[#1F1B18] uppercase tracking-wider min-w-[155px] border-r border-[#E5DDD2]">
                     Habitación
                   </th>
 
@@ -268,15 +273,15 @@ export const AdminCalendarView: React.FC = () => {
                     return (
                       <th
                         key={day}
-                        className={`text-center py-2 px-1 text-xs border-r border-stone-100 min-w-[34px] w-[34px] select-none ${
-                          isWeekend ? 'bg-amber-50/50' : ''
+                        className={`text-center py-2 px-1 text-xs border-r border-[#EFE9DF] min-w-[34px] w-[34px] select-none ${
+                          isWeekend ? 'bg-[#FEF5E4]/55' : ''
                         }`}
                       >
-                        <span className="block text-[10px] text-stone-400 font-medium">
+                        <span className="block text-[10px] text-[#5C554E] font-medium">
                           {WEEKDAY_NAMES[dayOfWeek]}
                         </span>
                         <span className={`font-mono-numbers font-bold text-xs ${
-                          isWeekend ? 'text-amber-800' : 'text-stone-700'
+                          isWeekend ? 'text-[#9A4319]' : 'text-[#1F1B18]'
                         }`}>
                           {day}
                         </span>
@@ -286,30 +291,30 @@ export const AdminCalendarView: React.FC = () => {
                 </tr>
               </thead>
 
-              <tbody className="divide-y divide-stone-100 text-xs">
+              <tbody className="divide-y divide-[#EFE9DF] text-xs">
                 {filteredRooms.map((hab) => {
                   const tipo = tipos.find((t) => t.id_tipo === hab.id_tipo);
                   const habReservas = monthReservas.filter((r) => r.id_habitacion === hab.id_habitacion);
 
                   return (
-                    <tr key={hab.id_habitacion} className="hover:bg-stone-50/70 transition-colors">
+                    <tr key={hab.id_habitacion} className="hover:bg-[#FAF8F4]/70 transition-colors">
                       {/* Fixed Left Column */}
-                      <td className="sticky left-0 z-10 bg-white hover:bg-stone-50 px-4 py-2.5 font-medium border-r border-stone-200 whitespace-nowrap shadow-xs">
+                      <td className="sticky left-0 z-10 bg-white hover:bg-[#FAF8F4] px-4 py-2.5 font-medium border-r border-[#E5DDD2] whitespace-nowrap shadow-xs">
                         <div className="flex items-center justify-between gap-2">
                           <div>
-                            <span className="font-bold text-stone-900 font-mono-numbers">
+                            <span className="font-bold text-[#1F1B18] font-mono-numbers">
                               Hab. {hab.numero}
                             </span>
-                            <span className="text-[10px] text-stone-400 block">
+                            <span className="text-[10px] text-[#5C554E] block">
                               {tipo?.nombre} · P{hab.piso}
                             </span>
                           </div>
-                          <span className={`text-[10px] px-1.5 py-0.5 rounded-sm font-semibold ${
+                          <span className={`text-[10px] px-1.5 py-0.5 rounded-md font-semibold ${
                             hab.estado === 'DISPONIBLE'
-                              ? 'bg-emerald-50 text-emerald-700'
+                              ? 'bg-[#E7F4ED] text-[#1E6B47]'
                               : hab.estado === 'MANTENIMIENTO'
-                              ? 'bg-rose-50 text-rose-700'
-                              : 'bg-stone-100 text-stone-600'
+                              ? 'bg-[#FDECEC] text-[#B4232A]'
+                              : 'bg-[#F0EAE0] text-[#5C554E]'
                           }`}>
                             {hab.estado.slice(0, 4)}
                           </span>
@@ -331,8 +336,8 @@ export const AdminCalendarView: React.FC = () => {
                           return (
                             <td
                               key={day}
-                              className={`border-r border-stone-100 p-0 text-center ${
-                                isWeekend ? 'bg-amber-50/20' : ''
+                              className={`border-r border-[#EFE9DF] p-0 text-center ${
+                                isWeekend ? 'bg-[#FEF5E4]/25' : ''
                               }`}
                             >
                               <div className="h-9 w-full" />
@@ -344,21 +349,22 @@ export const AdminCalendarView: React.FC = () => {
                         const isStart = dateStr === res.fecha_entrada;
                         const isEnd = dateStr === res.fecha_salida;
                         
-                        let bgColor = 'bg-emerald-600 text-white';
-                        if (res.estado === 'PENDIENTE') bgColor = 'bg-amber-500 text-stone-950 font-semibold';
-                        if (res.estado === 'FINALIZADA') bgColor = 'bg-stone-600 text-white';
+                        let bgColor = 'bg-[#1E6B47] text-white';
+                        if (res.estado === 'CHECK_IN') bgColor = 'bg-[#1E4E79] text-white';
+                        if (res.estado === 'PENDIENTE') bgColor = 'bg-[#C89B3C] text-[#161412] font-semibold';
+                        if (res.estado === 'FINALIZADA') bgColor = 'bg-[#5C554E] text-white';
 
                         return (
                           <td
                             key={day}
-                            className={`border-r border-stone-100 p-0.5 text-center cursor-pointer ${
-                              isWeekend ? 'bg-amber-50/30' : ''
+                            className={`border-r border-[#EFE9DF] p-0.5 text-center cursor-pointer ${
+                              isWeekend ? 'bg-[#FEF5E4]/35' : ''
                             }`}
                             onClick={() => setSelectedReserva(res)}
                             title={`Reserva ${res.codigo} - ${res.cliente_nombre}`}
                           >
                             <div
-                              className={`h-8 w-full flex items-center justify-center text-[10px] transition-all hover:brightness-110 shadow-2xs ${bgColor} ${
+                              className={`h-8 w-full flex items-center justify-center text-[10px] transition-[filter] hover:brightness-110 shadow-2xs ${bgColor} ${
                                 isStart ? 'rounded-l-md font-bold' : ''
                               } ${isEnd ? 'rounded-r-md' : ''}`}
                             >
@@ -383,7 +389,7 @@ export const AdminCalendarView: React.FC = () => {
       {/* Reservation Details Drawer/Modal */}
       {selectedReserva && (
         <div
-          className="fixed inset-0 z-50 flex items-start justify-center p-3 sm:p-6 overflow-y-auto bg-stone-950/70 backdrop-blur-xs"
+          className="fixed inset-0 z-50 flex items-start justify-center p-3 sm:p-6 overflow-y-auto bg-[#161412]/75 backdrop-blur-xs"
           onMouseDown={(e) => {
             if (e.target === e.currentTarget) setSelectedReserva(null);
           }}
@@ -392,30 +398,30 @@ export const AdminCalendarView: React.FC = () => {
           aria-label="Detalle de Reserva"
         >
           <div
-            className="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl border border-stone-200 relative my-auto sm:my-8"
+            className="bg-white rounded-[28px] max-w-lg w-full p-6 sm:p-7 shadow-2xl border border-[#E5DDD2] relative my-auto sm:my-8"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-center justify-between pb-4 border-b border-stone-100 mb-4">
-              <div className="flex items-center gap-2">
-                <span className="w-8 h-8 rounded-lg bg-amber-100 text-amber-800 flex items-center justify-center font-bold">
+            <div className="flex items-center justify-between pb-4 border-b border-[#EFE9DF] mb-4">
+              <div className="flex items-center gap-2.5">
+                <span className="w-9 h-9 rounded-xl bg-[#F5E9D0] text-[#9A4319] ring-1 ring-[#C89B3C]/30 flex items-center justify-center font-bold">
                   <CalendarIcon className="w-4 h-4" />
                 </span>
                 <div>
-                  <h3 className="font-bold text-stone-900 text-base">
+                  <h3 className="font-bold text-[#1F1B18] text-base">
                     Detalle de Reserva {selectedReserva.codigo}
                   </h3>
-                  <span className="text-xs text-stone-500">
+                  <span className="text-xs text-[#5C554E]">
                     Habitación {selectedReserva.habitacion_numero} · {selectedReserva.habitacion_tipo}
                   </span>
                 </div>
               </div>
               <div className="flex items-center gap-2">
-                <span className={`text-xs px-2.5 py-1 rounded-md font-semibold border ${getEstadoReservaColor(selectedReserva.estado).bg} ${getEstadoReservaColor(selectedReserva.estado).text} ${getEstadoReservaColor(selectedReserva.estado).border}`}>
+                <span className={`text-xs px-2.5 py-1 rounded-lg font-semibold border ${getEstadoReservaColor(selectedReserva.estado).bg} ${getEstadoReservaColor(selectedReserva.estado).text} ${getEstadoReservaColor(selectedReserva.estado).border}`}>
                   {selectedReserva.estado}
                 </span>
                 <button
                   onClick={() => setSelectedReserva(null)}
-                  className="p-1 rounded-full text-stone-400 hover:text-stone-700 hover:bg-stone-100 transition-colors"
+                  className="p-1.5 rounded-full text-[#5C554E] hover:text-[#1F1B18] hover:bg-[#F0EAE0] transition-colors"
                   aria-label="Cerrar modal"
                   title="Cerrar (Esc)"
                 >
@@ -424,52 +430,52 @@ export const AdminCalendarView: React.FC = () => {
               </div>
             </div>
 
-            <div className="grid grid-cols-2 gap-4 text-xs text-stone-600 mb-5">
-              <div className="p-3 bg-stone-50 rounded-xl">
-                <span className="text-stone-400 block text-[11px]">Huésped Titular:</span>
-                <span className="font-bold text-stone-900 block mt-0.5">
+            <div className="grid grid-cols-2 gap-4 text-xs text-[#5C554E] mb-5">
+              <div className="p-3.5 bg-[#FAF8F4] border border-[#EFE9DF] rounded-2xl">
+                <span className="text-[#5C554E] block text-[11px]">Huésped Titular:</span>
+                <span className="font-bold text-[#1F1B18] block mt-0.5">
                   {selectedReserva.cliente_nombre}
                 </span>
-                <span className="text-stone-500 text-[11px] block">
+                <span className="text-[#5C554E] text-[11px] block">
                   Doc: {selectedReserva.cliente_documento}
                 </span>
-                <span className="text-stone-500 text-[11px] block truncate">
+                <span className="text-[#5C554E] text-[11px] block truncate">
                   {selectedReserva.cliente_correo}
                 </span>
               </div>
 
-              <div className="p-3 bg-stone-50 rounded-xl">
-                <span className="text-stone-400 block text-[11px]">Fechas de Estadía:</span>
-                <span className="font-bold text-stone-900 block mt-0.5 font-mono-numbers">
+              <div className="p-3.5 bg-[#FAF8F4] border border-[#EFE9DF] rounded-2xl">
+                <span className="text-[#5C554E] block text-[11px]">Fechas de Estadía:</span>
+                <span className="font-bold text-[#1F1B18] block mt-0.5 font-mono-numbers">
                   {formatDateDMY(selectedReserva.fecha_entrada)} al {formatDateDMY(selectedReserva.fecha_salida)}
                 </span>
-                <span className="text-stone-500 text-[11px] block">
+                <span className="text-[#5C554E] text-[11px] block">
                   {selectedReserva.cantidad_noches} {selectedReserva.cantidad_noches === 1 ? 'noche' : 'noches'} · {selectedReserva.cantidad_huespedes} huéspedes
                 </span>
               </div>
             </div>
 
             {/* Financial breakdown including coupons */}
-            <div className="p-4 bg-amber-50/70 border border-amber-200/60 rounded-xl text-xs space-y-2 mb-6">
-              <div className="flex justify-between text-stone-600">
+            <div className="p-4 bg-[#FEF5E4] border border-[#EED8A8] rounded-2xl text-xs space-y-2 mb-6">
+              <div className="flex justify-between text-[#5C554E]">
                 <span>Tarifa por noche:</span>
-                <span className="font-mono-numbers">{formatCOP(selectedReserva.precio_noche)}</span>
+                <span className="font-mono-numbers text-[#1F1B18]">{formatCOP(selectedReserva.precio_noche)}</span>
               </div>
               {selectedReserva.subtotal && selectedReserva.descuento ? (
                 <>
-                  <div className="flex justify-between text-stone-600">
+                  <div className="flex justify-between text-[#5C554E]">
                     <span>Subtotal:</span>
-                    <span className="font-mono-numbers">{formatCOP(selectedReserva.subtotal)}</span>
+                    <span className="font-mono-numbers text-[#1F1B18]">{formatCOP(selectedReserva.subtotal)}</span>
                   </div>
-                  <div className="flex justify-between text-emerald-700 font-medium">
+                  <div className="flex justify-between text-[#1E6B47] font-medium">
                     <span>Cupón aplicado ({selectedReserva.cupon_aplicado}):</span>
                     <span className="font-mono-numbers">-{formatCOP(selectedReserva.descuento)}</span>
                   </div>
                 </>
               ) : null}
-              <div className="flex justify-between text-stone-900 font-bold pt-2 border-t border-amber-200">
+              <div className="flex justify-between text-[#1F1B18] font-bold pt-2 border-t border-[#EED8A8]">
                 <span>Total Liquidado:</span>
-                <span className="font-mono-numbers text-base text-amber-900">
+                <span className="font-mono-numbers text-base text-[#9A4319]">
                   {formatCOP(selectedReserva.total)}
                 </span>
               </div>
@@ -478,7 +484,7 @@ export const AdminCalendarView: React.FC = () => {
             <div className="flex justify-end">
               <button
                 onClick={() => setSelectedReserva(null)}
-                className="px-5 py-2.5 rounded-xl bg-stone-900 hover:bg-stone-800 text-white text-xs font-semibold transition-colors"
+                className="px-5 py-2.5 rounded-xl bg-[#161412] hover:bg-[#231F1C] text-[#F5E9D0] text-xs font-semibold transition-colors"
               >
                 Cerrar Detalle
               </button>
